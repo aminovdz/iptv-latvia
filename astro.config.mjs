@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'static',
   build: {
+    format: 'file',
     inlineStylesheets: 'auto',
   },
   vite: {
