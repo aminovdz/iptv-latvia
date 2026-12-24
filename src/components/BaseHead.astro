@@ -1,0 +1,135 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import { SITE, type Lang } from '../config/site';
+import ServerSchema, { type BreadcrumbItem, type SchemaReviewItem } from './seo/ServerSchema.astro';
+
+export interface HreflangAlternate {
+  hreflang: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  pageType: 'home' | 'lander' | 'city' | 'article' | 'comparison' | 'livescore' | 'legal';
+  canonicalPath?: string;
+  image?: { url: string; width?: number; height?: number; caption?: string };
+  breadcrumbs?: BreadcrumbItem[];
+  alternates?: HreflangAlternate[];
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  authorRole?: string;
+  articleSection?: string;
+  articleKeywords?: string;
+  wordCount?: number;
+  cityName?: string;
+  reviews?: SchemaReviewItem[];
+  faqs?: Array<{ question: string; answer: string }>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang = 'lv',
+  pageType,
+  canonicalPath = Astro.url.pathname,
+  image = { url: '/images/og-cover.webp', width: 1200, height: 630, caption: SITE.brandName },
+  breadcrumbs = [],
+  alternates = [],
+  datePublished,
+  dateModified,
+  authorName,
+  authorRole,
+  articleSection,
+  articleKeywords,
+  wordCount,
+  cityName,
+  reviews = [],
+  faqs = [],
+  noindex = false,
+} = Astro.props;
+
+const origin = (Astro.site ? Astro.site.origin : `https://${SITE.domain}`).replace(/\/$/, '');
+const normalizePath = (p: string) => {
+  if (p === '/' || p === '') return '/';
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+const toAbs = (pathOrUrl: string) => {
+  if (pathOrUrl.startsWith('http')) return pathOrUrl;
+  const clean = normalizePath(pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`);
+  return clean === '/' ? origin : `${origin}${clean}`;
+};
+
+const canonicalUrl = toAbs(canonicalPath);
+const ogImageUrl = toAbs(image.url);
+const ogLocale = SITE.ogLocaleMap[lang];
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#07070c" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/images/logo.webp" />
+
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.hreflang} href={toAbs(alt.path)} />
+))}
+
+<!-- Open Graph -->
+<meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
+<meta property="og:site_name" content={SITE.brandName} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(image.width || 1200)} />
+<meta property="og:image:height" content={String(image.height || 630)} />
+<meta property="og:image:alt" content={image.caption || title} />
+{pageType === 'article' && datePublished && (
+  <meta property="article:published_time" content={datePublished} />
+)}
+{pageType === 'article' && (dateModified || datePublished) && (
+  <meta property="article:modified_time" content={dateModified || datePublished} />
+)}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={image.caption || title} />
+
+{!noindex && (
+  <ServerSchema
+    pageType={pageType}
+    lang={lang}
+    title={title}
+    description={description}
+    canonicalPath={canonicalPath}
+    image={image}
+    breadcrumbs={breadcrumbs}
+    datePublished={datePublished}
+    dateModified={dateModified}
+    authorName={authorName}
+    authorRole={authorRole}
+    articleSection={articleSection}
+    articleKeywords={articleKeywords}
+    wordCount={wordCount}
+    cityName={cityName}
+    reviews={reviews}
+    faqs={faqs}
+  />
+)}

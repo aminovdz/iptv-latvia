@@ -1,0 +1,70 @@
+---
+import { SITE, buildWhatsAppLink, type Lang } from '../config/site';
+import { MessageCircle, Send } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  ctaLabel?: string;
+}
+
+const { lang = 'lv', title, description, ctaLabel } = Astro.props;
+
+const copy: Record<Lang, { title: string; desc: string; wa: string; tg: string }> = {
+  lv: {
+    title: 'Gatavs 4K stabilitātei bez līgumiem un dekoderiem?',
+    desc: 'Aktivizējiet 12 mēnešu plānu par €55 (€4.58/mēn.) vai sāciet ar 1 mēneša testu par €8. Piegāde WhatsApp līdz 2 minūtēm + 24 stundu garantija.',
+    wa: 'Aktivizēt WhatsApp tagad',
+    tg: 'Telegram kanāls',
+  },
+  ru: {
+    title: 'Готовы к стабильному 4K без контрактов и приставок?',
+    desc: 'Подключите годовой тариф за €55 (€4.58/мес) или протестируйте план на 1 месяц за €8. Выдача M3U и Xtream Codes в WhatsApp за 2 минуты.',
+    wa: 'Подключить в WhatsApp',
+    tg: 'Канал Telegram',
+  },
+  en: {
+    title: 'Ready for Stutter-Free 4K Streaming in Latvia?',
+    desc: 'Activate our 12-Month Best Value plan at €55 (€4.58/mo) or test 1 month for €8. Instant WhatsApp delivery under 2 minutes with a 24h guarantee.',
+    wa: 'Activate via WhatsApp',
+    tg: 'Join Telegram Channel',
+  },
+};
+
+const c = copy[lang];
+const waHref = buildWhatsAppLink(SITE.pricing.tiers[0].whatsappText[lang]);
+---
+
+<section class="py-12 sm:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/25 via-[#12121d] to-secondary/15 p-8 sm:p-12 text-center shadow-2xl">
+      <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white max-w-3xl mx-auto">
+        {title || c.title}
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-neutral-200 max-w-2xl mx-auto leading-relaxed">
+        {description || c.desc}
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-xl shadow-primary/30 hover:bg-primary-light transition-colors w-full sm:w-auto"
+        >
+          <MessageCircle class="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>{ctaLabel || c.wa}</span>
+        </a>
+        <a
+          href={SITE.telegramChannel}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/8 px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-colors w-full sm:w-auto"
+        >
+          <Send class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+          <span>{c.tg}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

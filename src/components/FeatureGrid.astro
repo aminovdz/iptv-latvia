@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import cdnImg from '../assets/images/anti-freeze-baltijas-cdn-marsrutesana.webp';
+import type { Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { Cpu, Globe, Headphones, Layers, Shield, Zap } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+  heading?: string;
+}
+
+const { lang = 'lv', heading } = Astro.props;
+const t = getUI(lang);
+const icons = [Shield, Cpu, Zap, Layers, Globe, Headphones];
+
+const cdnAlt: Record<Lang, string> = {
+  lv: 'Anti-Freeze Baltijas CDN tīkla maršrutēšanas shēma caur Rīgas LIX — 4K IPTV stabilitāte Latvijā',
+  ru: 'Схема маршрутизации Anti-Freeze CDN через рижский узел LIX — стабильный 4K IPTV поток в Латвии',
+  en: 'Anti-Freeze Baltic CDN edge routing diagram via Riga LIX — stable 4K IPTV delivery across Latvia',
+};
+
+const cdnCaption: Record<Lang, string> = {
+  lv: 'Daudzmezglu Anti-Freeze™ CDN arhitektūra samazina latentumu līdz 2–10 ms Latvijas optiskajos tīklos.',
+  ru: 'Многоузловая архитектура Anti-Freeze™ CDN снижает задержку до 2–10 мс в оптоволоконных сетях Латвии.',
+  en: 'Multi-node Anti-Freeze™ CDN architecture cuts latency to 2–10 ms on Latvian fiber and 5G networks.',
+};
+---
+
+<section id="features" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.features.eyebrow}</p>
+      <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+        {heading || t.features.title}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {t.features.items.map((item, i) => {
+        const Icon = icons[i % icons.length];
+        return (
+          <article class="glass-panel rounded-2xl p-6 hover:border-secondary/35 transition-colors">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/18 border border-primary/35 text-secondary">
+              <Icon class="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">{item.title}</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed">{item.desc}</p>
+          </article>
+        );
+      })}
+    </div>
+
+    <figure class="mt-10 glass-panel rounded-3xl p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 overflow-hidden rounded-2xl border border-white/10">
+        <Picture
+          src={cdnImg}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[480, 800]}
+          sizes="(max-width: 1024px) 100vw, 55vw"
+          width={800}
+          height={500}
+          alt={cdnAlt[lang]}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto block object-cover aspect-[16/10]"
+        />
+      </div>
+      <figcaption class="lg:col-span-5 space-y-3">
+        <span class="inline-block rounded-full bg-secondary/15 border border-secondary/30 px-3 py-1 text-xs font-bold text-secondary">
+          LIX · GLV-IX · Anti-Freeze™
+        </span>
+        <p class="text-base sm:text-lg font-bold text-white leading-snug">
+          {cdnCaption[lang]}
+        </p>
+        <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+            <p class="text-neutral-400">Rīga / LIX Ping</p>
+            <p class="text-base font-extrabold text-secondary mt-0.5">2–4 ms</p>
+          </div>
+          <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+            <p class="text-neutral-400">4K HEVC Bitrate</p>
+            <p class="text-base font-extrabold text-white mt-0.5">18–25 Mbps</p>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>

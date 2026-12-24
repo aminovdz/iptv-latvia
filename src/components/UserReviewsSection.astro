@@ -1,0 +1,76 @@
+---
+import { SITE, type Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { CheckCircle2, Star } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+  reviewIndices?: number[];
+  heading?: string;
+}
+
+const { lang = 'lv', reviewIndices, heading } = Astro.props;
+const t = getUI(lang);
+const locale = SITE.localeMap[lang];
+const reviews = reviewIndices
+  ? reviewIndices.map((i) => SITE.defaultReviews[i]).filter(Boolean)
+  : SITE.defaultReviews;
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' }).format(
+    new Date(`${iso}T12:00:00Z`)
+  );
+---
+
+<section id="reviews" class="py-16 sm:py-20 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.reviews.eyebrow}</p>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+          {heading || t.reviews.title}
+        </h2>
+      </div>
+      <div class="inline-flex items-center gap-2 rounded-2xl border border-accent/35 bg-accent/10 px-4 py-2 text-xs sm:text-sm font-bold text-amber-300 self-start">
+        <Star class="h-4 w-4 fill-amber-400 text-amber-400 shrink-0" aria-hidden="true" />
+        <span>{t.reviews.summary}</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {reviews.map((rev) => (
+        <article class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-0.5 text-amber-400" aria-label={`${rev.ratingValue} / 5`}>
+                {Array.from({ length: rev.ratingValue }).map(() => (
+                  <Star class="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+                ))}
+              </div>
+              <time datetime={rev.datePublished} class="text-xs text-neutral-300">
+                {formatDate(rev.datePublished)}
+              </time>
+            </div>
+
+            <p class="text-sm text-neutral-200 leading-relaxed">
+              “{rev.reviewBody[lang]}”
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-white flex items-center gap-1.5">
+                <span>{rev.author}</span>
+                <CheckCircle2 class="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+              </p>
+              <p class="text-xs text-neutral-300">{rev.city[lang]}</p>
+            </div>
+            <span class="rounded-lg bg-white/8 px-2.5 py-1 text-[11px] font-semibold text-neutral-200">
+              {rev.plan[lang]}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

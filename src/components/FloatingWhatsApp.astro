@@ -1,0 +1,24 @@
+---
+import { SITE, buildWhatsAppLink, type Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { MessageCircle } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+const waHref = buildWhatsAppLink(SITE.pricing.tiers[0].whatsappText[lang]);
+---
+
+<a
+  href={waHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={t.popups.floatingWaAria}
+  class="fixed bottom-5 right-5 z-40 group flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-neutral-950 shadow-2xl shadow-secondary/40 hover:scale-105 transition-transform focus-visible:outline-2 focus-visible:outline-white"
+>
+  <span class="absolute inline-flex h-full w-full rounded-full bg-secondary opacity-40 animate-ping" aria-hidden="true"></span>
+  <MessageCircle class="relative h-7 w-7 fill-neutral-950/15" aria-hidden="true" />
+</a>

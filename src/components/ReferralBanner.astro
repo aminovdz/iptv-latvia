@@ -1,0 +1,37 @@
+---
+import type { Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { ArrowRight, Gift } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+---
+
+<section class="py-10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 border-accent/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 border border-accent/35 text-amber-300">
+          <Gift class="h-6 w-6" aria-hidden="true" />
+        </span>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">{t.referral.eyebrow}</p>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5">{t.referral.title}</h2>
+          <p class="mt-1.5 text-sm text-neutral-300 max-w-2xl">{t.referral.desc}</p>
+        </div>
+      </div>
+
+      <a
+        href="/referral"
+        class="inline-flex items-center gap-2 rounded-2xl border border-accent/40 bg-accent/15 px-5 py-3 text-sm font-bold text-amber-200 hover:bg-accent/25 transition-colors shrink-0"
+      >
+        <span>{t.referral.cta}</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

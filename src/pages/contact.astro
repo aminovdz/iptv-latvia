@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE } from '../config/site';
+import { Mail, MessageCircle, Send, Users } from 'lucide-astro';
+
+const title = `Kontakti un 24/7 atbalsts | ${SITE.brandName}`;
+const description = `Sazinieties ar ${SITE.brandName} atbalsta komandu 24/7 caur WhatsApp (${SITE.whatsappDisplay}), WhatsApp kanālu, Telegram vai e-pastu.`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/contact"
+  breadcrumbs={[{ name: 'Kontakti', path: '/contact' }]}
+>
+  <section class="pt-12 pb-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+        24/7 Kontakti un tehniskais atbalsts Latvijā
+      </h1>
+      <p class="mt-3 text-base text-neutral-300 max-w-2xl">
+        Sazinieties ar mūsu komandu latviešu, krievu vai angļu valodā. Vidējais atbildes laiks WhatsApp tērzēšanā ir mazāk nekā 2 minūtes.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 hover:border-secondary/45 transition-colors">
+          <MessageCircle class="h-6 w-6 text-secondary mb-3" aria-hidden="true" />
+          <h2 class="font-display text-base font-bold text-white">WhatsApp atbalsts</h2>
+          <p class="mt-1 text-sm text-emerald-300 font-semibold">{SITE.whatsappDisplay}</p>
+        </a>
+
+        <a href={SITE.whatsappChannel} target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 hover:border-secondary/45 transition-colors">
+          <Users class="h-6 w-6 text-secondary mb-3" aria-hidden="true" />
+          <h2 class="font-display text-base font-bold text-white">WhatsApp kanāls</h2>
+          <p class="mt-1 text-xs text-neutral-300">Spēļu grafiki un VIP ziņas</p>
+        </a>
+
+        <a href={SITE.telegramChannel} target="_blank" rel="noopener noreferrer" class="glass-panel rounded-2xl p-5 hover:border-sky-400/45 transition-colors">
+          <Send class="h-6 w-6 text-sky-400 mb-3" aria-hidden="true" />
+          <h2 class="font-display text-base font-bold text-white">Telegram kanāls</h2>
+          <p class="mt-1 text-sm text-sky-300 font-semibold">@castvera_com</p>
+        </a>
+
+        <div class="glass-panel rounded-2xl p-5">
+          <Mail class="h-6 w-6 text-amber-300 mb-3" aria-hidden="true" />
+          <h2 class="font-display text-base font-bold text-white">Oficiālie e-pasti</h2>
+          <div class="mt-1 space-y-1 text-xs">
+            <a href={`mailto:${SITE.emails.primary}`} class="block text-neutral-200 hover:text-secondary">{SITE.emails.primary}</a>
+            <a href={`mailto:${SITE.emails.support}`} class="block text-neutral-200 hover:text-secondary">{SITE.emails.support}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactForm lang="lv" />
+</Layout>

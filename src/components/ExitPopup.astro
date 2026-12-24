@@ -1,0 +1,99 @@
+---
+import { SITE, buildWhatsAppLink, type Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { Gift, MessageCircle, X } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+const waBonusHref = buildWhatsAppLink(`${SITE.pricing.tiers[0].whatsappText[lang]} (LATVIJA1 +1m)`);
+---
+
+<div
+  id="exit-intent-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="exit-modal-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+>
+  <div class="relative w-full max-w-md rounded-3xl border border-accent/40 bg-[#10101a] p-7 shadow-2xl">
+    <button
+      type="button"
+      id="exit-modal-close"
+      aria-label={t.popups.closeLabel}
+      class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/8 text-neutral-300 hover:bg-white/15 hover:text-white"
+    >
+      <X class="h-4 w-4" aria-hidden="true" />
+    </button>
+
+    <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 border border-accent/35 text-amber-300 mb-4">
+      <Gift class="h-6 w-6" aria-hidden="true" />
+    </div>
+
+    <h3 id="exit-modal-title" class="font-display text-xl font-extrabold text-white">
+      {t.popups.exitTitle}
+    </h3>
+    <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+      {t.popups.exitDesc}
+    </p>
+
+    <a
+      href={waBonusHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3.5 text-sm font-bold text-white hover:bg-primary-light transition-colors"
+    >
+      <MessageCircle class="h-4 w-4" aria-hidden="true" />
+      <span>{t.popups.exitCta}</span>
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'iptv_lv_popup_last_shown';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const modal = document.getElementById('exit-intent-modal');
+    const closeBtn = document.getElementById('exit-modal-close');
+    if (!modal) return;
+
+    // Desktop-only guard: never trigger on mobile to avoid Google Intrusive Interstitial penalties
+    const isDesktop = () => window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 1024;
+    const canShow = () => {
+      try {
+        const last = Number(localStorage.getItem(STORAGE_KEY) || '0');
+        return Date.now() - last > DAY_MS;
+      } catch {
+        return false;
+      }
+    };
+    const markShown = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(Date.now()));
+      } catch {}
+    };
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    const armedAt = Date.now();
+    document.documentElement.addEventListener('mouseleave', (e) => {
+      if (e.clientY > 12) return;
+      if (Date.now() - armedAt < 15000) return;
+      if (!isDesktop() || !canShow()) return;
+      markShown();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+  })();
+</script>

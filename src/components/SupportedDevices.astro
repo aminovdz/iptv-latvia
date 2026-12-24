@@ -1,0 +1,42 @@
+---
+import type { Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { Laptop, Monitor, Smartphone, Tablet, Tv, Wifi } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+const icons = [Tv, Monitor, Wifi, Smartphone, Laptop, Tablet];
+---
+
+<section id="devices" class="py-16 sm:py-20 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.devices.eyebrow}</p>
+      <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+        {t.devices.title}
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-neutral-300">{t.devices.subtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {t.devices.items.map((dev, idx) => {
+        const Icon = icons[idx % icons.length];
+        return (
+          <div class="glass-panel rounded-2xl p-5 flex items-start gap-4 hover:border-secondary/35 transition-colors">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/15 border border-secondary/30 text-secondary">
+              <Icon class="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="font-display text-base font-bold text-white">{dev.name}</h3>
+              <p class="mt-1 text-xs sm:text-sm text-neutral-300">{dev.apps}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+const title = `Lietošanas noteikumi | ${SITE.brandName}`;
+const description = `${SITE.brandName} pakalpojumu izmantošanas noteikumi, aktivizācijas kārtība, 99.9% darbspējas standarts un lietotāja atbildība Latvijā.`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/terms"
+  breadcrumbs={[{ name: 'Lietošanas noteikumi', path: '/terms' }]}
+  hidePopups={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 prose prose-invert prose-neutral max-w-none">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Lietošanas noteikumi</h1>
+    <p class="text-sm text-neutral-300">Pēdējo reizi atjaunināti: 2026. gada 1. decembrī</p>
+
+    <h2>1. Pakalpojuma būtība</h2>
+    <p>
+      {SITE.brandName} nodrošina augstas stabilitātes digitālās straumēšanas piekļuves infrastruktūru un tehnisko atbalstu Smart TV, Android TV, Firestick, Apple TV un citām modernām ierīcēm Latvijā.
+    </p>
+
+    <h2>2. Plāni, cenas un apmaksa</h2>
+    <p>
+      Visas cenas ir norādītas eiro (EUR): 1 mēnesis (€8), 3 mēneši (€20), 6 mēneši (€30) un 12 mēneši (€55). Abonementi tiek aktivizēti vienreizējam periodam bez automātiskas kartes norakstīšanas vai slēptām pagarināšanas saistībām.
+    </p>
+
+    <h2>3. Godīga izmantošana un savienojumu skaits</h2>
+    <p>
+      Standarta piekļuves dati ir paredzēti lietošanai vienā aktīvā ierīcē vienlaikus, ja vien nav saskaņots vairāku savienojumu plāns. Pieejas datu publiska koplietošana vai tālākpārdošana var izraisīt automātisku konta apturēšanu.
+    </p>
+
+    <h2>4. Atmaksas noteikumi</h2>
+    <p>
+      Naudas atmaksas pieprasījumi tiek pieņemti stingri <strong>24 stundu laikā</strong> kopš aktivizācijas brīža. Pilni nosacījumi pieejami lapā <a href="/refund">24h atmaksas politika</a>.
+    </p>
+
+    <h2>5. Saziņa</h2>
+    <p>
+      Jautājumu gadījumā sazinieties ar mums e-pastā <a href={`mailto:${SITE.emails.primary}`}>{SITE.emails.primary}</a> vai <a href={`mailto:${SITE.emails.support}`}>{SITE.emails.support}</a>.
+    </p>
+  </article>
+</Layout>

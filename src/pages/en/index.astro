@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ReferralBanner from '../../components/ReferralBanner.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import CitiesList from '../../components/CitiesList.astro';
+import LatestGuidesStrip from '../../components/LatestGuidesStrip.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { getSchemaReviews } from '../../config/site';
+
+const title = 'IPTV Latvia — 4K HDR Stability & Plans from €4.58/mo';
+const description =
+  'IPTV Latvia with 99.9% Anti-Freeze™ uptime, 4K Ultra HD live sports & cinema, 2-minute Smart TV & Firestick setup, flat EUR plans, 24h guarantee.';
+
+const alternates = [
+  { hreflang: 'lv-LV', path: '/' },
+  { hreflang: 'ru-LV', path: '/ru/iptv-provaydery-latvia' },
+  { hreflang: 'en', path: '/en' },
+  { hreflang: 'x-default', path: '/' },
+];
+
+const enHomeFaqs = [
+  {
+    question: 'What is IPTV Latvia and how does it work without a set-top box?',
+    answer:
+      'IPTV Latvia delivers 4K HDR live sports, international events, and cinema directly over your existing Latvian fiber or 5G internet connection. You do not need extra cables, decoder rentals, or 24-month local contracts—just sign in on your Smart TV, Firestick, Android TV, or Apple TV.',
+  },
+  {
+    question: 'How much does a 4K IPTV Latvia subscription cost?',
+    answer:
+      'We offer four transparent EUR plans with zero auto-renewal: €55 for 12 months (€4.58/mo — Best Value), €30 for 6 months (€5.00/mo), €20 for 3 months (€6.67/mo), and €8 for 1 month.',
+  },
+  {
+    question: 'Does IPTV Latvia work on Tet, Balticom, Bite, and LMT internet?',
+    answer:
+      'Yes. Our Anti-Freeze™ multi-node edge routing peers close to Riga LIX and GLV-IX, delivering 2–10 ms response times across Tet fiber, Balticom, Bite, and LMT 5G home networks.',
+  },
+  {
+    question: 'How fast is activation after ordering?',
+    answer:
+      'Activation is 100% digital and takes under 2 minutes. Message our 24/7 WhatsApp support (+1 803 658-2620) to receive your Xtream Codes or M3U credentials along with step-by-step setup instructions.',
+  },
+  {
+    question: 'How does the 24-hour money-back guarantee work?',
+    answer:
+      'Every plan includes a strict 24-hour refund window from activation. If you encounter device incompatibility during the first 24 hours that our support cannot resolve, you are eligible for a full refund.',
+  },
+  {
+    question: 'Which IPTV apps work best on Smart TV, Firestick, and Apple TV?',
+    answer:
+      'We recommend TiviMate or IPTV Smarters Pro on Amazon Firestick 4K and Android TV, IBO Player or SmartOne on Samsung Tizen and LG webOS Smart TVs, and UHF or GSE Smart IPTV on Apple TV 4K.',
+  },
+];
+
+const reviews = getSchemaReviews('en');
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="en"
+  pageType="home"
+  canonicalPath="/en"
+  alternates={alternates}
+  reviews={reviews}
+  faqs={enHomeFaqs}
+>
+  <Hero
+    lang="en"
+    h1="IPTV Latvia — 4K HDR Stability, Pricing & Setup for Smart TV, Android TV and Firestick"
+    lead="Stream buffer-free 4K Ultra HD live sports and cinema across Latvia with Anti-Freeze™ edge routing, 99.9% uptime SLA, and under-2-minute WhatsApp activation."
+    aiSummaryTitle="Quick Overview · IPTV Latvia (2026)"
+    aiSummaryText="IPTV Latvia streams 4K HDR sports, international entertainment, and cinema over standard Latvian fiber and 5G broadband (Tet, Balticom, Bite, LMT) with zero decoder rentals or multi-year lock-in. Instant M3U and Xtream Codes setup takes under 2 minutes with flat pricing from €8/month to €55/year."
+    heroAlt="IPTV Latvia 4K Smart TV, tablet and smartphone dark streaming interface — Anti-Freeze HDR infrastructure"
+    jumpLinks={[
+      { href: '#features', label: 'Features' },
+      { href: '#pricing', label: 'Pricing (€8–€55)' },
+      { href: '#devices', label: 'Supported Devices' },
+      { href: '#cities', label: 'Latvia Cities' },
+      { href: '#faq', label: 'FAQ' },
+    ]}
+  />
+
+  <LiveScores lang="en" />
+  <FeatureGrid lang="en" heading="Why Viewers Choose IPTV Latvia 4K Infrastructure" />
+  <PricingCard lang="en" heading="IPTV Latvia Pricing — Choose Your 4K Plan" />
+  <ReferralBanner lang="en" />
+  <ProcessSteps lang="en" />
+  <SupportedDevices lang="en" />
+  <UserReviewsSection lang="en" />
+  <CitiesList lang="en" />
+  <LatestGuidesStrip lang="en" />
+  <FAQSection lang="en" faqs={enHomeFaqs} />
+  <ContactForm lang="en" />
+</Layout>

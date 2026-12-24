@@ -1,0 +1,92 @@
+---
+import { CITIES } from '../data/cities';
+import type { Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { ArrowRight, MapPin } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+
+const localizedCityLabels: Record<string, Record<Lang, { name: string; region: string }>> = {
+  riga: {
+    lv: { name: 'Rīga', region: 'Rīgas reģions' },
+    ru: { name: 'Рига', region: 'Рижский регион' },
+    en: { name: 'Riga', region: 'Riga Region' },
+  },
+  daugavpils: {
+    lv: { name: 'Daugavpils', region: 'Latgales reģions' },
+    ru: { name: 'Даугавпилс', region: 'Латгальский регион' },
+    en: { name: 'Daugavpils', region: 'Latgale Region' },
+  },
+  liepaja: {
+    lv: { name: 'Liepāja', region: 'Kurzemes reģions' },
+    ru: { name: 'Лиепая', region: 'Курземский регион' },
+    en: { name: 'Liepaja', region: 'Kurzeme Coast' },
+  },
+  jelgava: {
+    lv: { name: 'Jelgava', region: 'Zemgales reģions' },
+    ru: { name: 'Елгава', region: 'Земгальский регион' },
+    en: { name: 'Jelgava', region: 'Zemgale Region' },
+  },
+  jurmala: {
+    lv: { name: 'Jūrmala', region: 'Rīgas līča piekraste' },
+    ru: { name: 'Юрмала', region: 'Побережье Рижского залива' },
+    en: { name: 'Jurmala', region: 'Riga Bay Coast' },
+  },
+};
+---
+
+<section id="cities" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.citiesSection.eyebrow}</p>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+          {t.citiesSection.title}
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-neutral-300">{t.citiesSection.subtitle}</p>
+      </div>
+      <a
+        href="/locations"
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-secondary hover:text-emerald-300 transition-colors shrink-0"
+      >
+        <span>{t.citiesSection.cta}</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {CITIES.map((city) => {
+        const loc = localizedCityLabels[city.slug]?.[lang] || { name: city.name, region: city.region };
+        return (
+          <a
+            href={`/locations/${city.slug}`}
+            class="glass-panel group rounded-2xl p-5 hover:border-secondary/45 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/20 border border-primary/35 text-secondary">
+                  <MapPin class="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span class="rounded-full bg-secondary/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                  {city.avgLatencyMs}
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-extrabold text-white group-hover:text-secondary transition-colors">
+                IPTV {loc.name}
+              </h3>
+              <p class="mt-1 text-xs text-neutral-300">{loc.region}</p>
+            </div>
+            <p class="mt-4 pt-3 border-t border-white/10 text-[11px] text-neutral-300 line-clamp-2">
+              {city.localISPs.map((i) => i.name.split(' ')[0]).join(' · ')}
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

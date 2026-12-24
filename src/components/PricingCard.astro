@@ -1,0 +1,102 @@
+---
+import { SITE, buildWhatsAppLink, type Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { Check, MessageCircle, ShieldCheck, Sparkles } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+  heading?: string;
+  subtitle?: string;
+}
+
+const { lang = 'lv', heading, subtitle } = Astro.props;
+const t = getUI(lang);
+---
+
+<section id="pricing" class="py-16 sm:py-20 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.pricing.eyebrow}</p>
+      <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+        {heading || t.pricing.title}
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed">
+        {subtitle || t.pricing.subtitle}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+      {SITE.pricing.tiers.map((tier) => {
+        const waHref = buildWhatsAppLink(tier.whatsappText[lang]);
+        return (
+          <article
+            class:list={[
+              'relative flex flex-col rounded-3xl p-6 transition-all',
+              tier.isBestValue
+                ? 'border-2 border-accent bg-gradient-to-b from-primary/25 via-[#131320] to-[#0b0b12] shadow-2xl shadow-primary/20 ring-1 ring-accent/30'
+                : 'glass-panel hover:border-white/20',
+            ]}
+          >
+            {tier.badge && (
+              <div
+                class:list={[
+                  'inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide mb-4',
+                  tier.isBestValue
+                    ? 'bg-accent text-neutral-950'
+                    : 'bg-secondary/15 border border-secondary/30 text-emerald-300',
+                ]}
+              >
+                {tier.isBestValue && <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />}
+                <span>{tier.badge[lang]}</span>
+              </div>
+            )}
+
+            <h3 class="font-display text-xl font-extrabold text-white">{tier.name[lang]}</h3>
+            <p class="text-xs text-neutral-300 mt-1">{tier.durationLabel[lang]}</p>
+
+            <div class="mt-5 pb-5 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-display text-4xl font-extrabold text-white">€{tier.price}</span>
+                <span class="text-xs font-semibold text-neutral-300 uppercase">{tier.currency}</span>
+              </div>
+              <p class="mt-1.5 text-xs font-semibold text-secondary">
+                ≈ €{tier.monthlyEquivalent} {t.pricing.perMonth}
+              </p>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 flex-1 text-sm text-neutral-200">
+              {tier.features[lang].map((feat) => (
+                <li class="flex items-start gap-2.5">
+                  <Check class="h-4 w-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'mt-7 inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold transition-colors w-full',
+                tier.isBestValue
+                  ? 'bg-primary text-white hover:bg-primary-light shadow-lg shadow-primary/30'
+                  : 'bg-white/10 text-white hover:bg-white/18 border border-white/15',
+              ]}
+            >
+              <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t.pricing.orderCta}</span>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="mt-8 flex justify-center">
+      <div class="inline-flex items-center gap-2 rounded-2xl border border-secondary/30 bg-secondary/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-emerald-200">
+        <ShieldCheck class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+        <span>{t.pricing.guaranteeBadge}</span>
+      </div>
+    </div>
+  </div>
+</section>

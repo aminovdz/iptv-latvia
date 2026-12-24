@@ -1,0 +1,327 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import { buildWhatsAppLink, getSchemaReviews } from '../../config/site';
+import { CheckCircle2, Wrench } from 'lucide-astro';
+
+const title = 'IPTV плейлист (M3U и Xtream) для Латвии — настройка за 2 мин';
+const description =
+  'Стабильный 4K IPTV плейлист (M3U и Xtream Codes) для Латвии: настройка TiviMate, IPTV Smarters, Smart TV за 2 минуты и устранение буферизации.';
+
+const alternates = [
+  { hreflang: 'ru-LV', path: '/ru/iptv-pleylist' },
+];
+
+const playlistReviewIndices = [1, 0, 3];
+const reviews = getSchemaReviews('ru', playlistReviewIndices);
+const trialWa = buildWhatsAppLink('Здравствуйте! Хочу получить тестовый/активный IPTV плейлист (M3U или Xtream Codes) для Латвии.');
+
+const playlistFaqs = [
+  {
+    question: 'Что лучше для Латвии — M3U плейлист или Xtream Codes API?',
+    answer:
+      'Для TiviMate, IPTV Smarters и IBO Player лучше выбирать Xtream Codes: он вводит всего 3 поля (сервер, логин, пароль), быстрее загружает категории и автоматически обновляет телегид EPG без ручного скачивания файла.',
+  },
+  {
+    question: 'Почему мы не рекомендуем бесплатные публичные M3U плейлисты?',
+    answer:
+      'Бесплатные открытые M3U ссылки перестают работать через несколько часов, постоянно зависают на вечерних матчах, не содержат актуального EPG и часто несут риски безопасности для домашней сети.',
+  },
+  {
+    question: 'Как загрузить IPTV плейлист в TiviMate за 2 минуты?',
+    answer:
+      'Откройте TiviMate → «Добавить плейлист» → «Xtream Codes» → введите адрес сервера, имя пользователя и пароль из нашего сообщения в WhatsApp. Через 15 секунд подтянутся группы и EPG по рижскому времени.',
+  },
+  {
+    question: 'Что делать, если плейлист не загружается или пропал EPG?',
+    answer:
+      'Проверьте точность ввода URL без лишних пробелов, переключите DNS на роутере на 1.1.1.1 (Cloudflare) и в настройках плеера нажмите «Обновить EPG». При любой ошибке поддержка в WhatsApp поможет за 2 минуты.',
+  },
+  {
+    question: 'Как убрать буферизацию IPTV на Tet, Balticom, Bite или LMT?',
+    answer:
+      'Подключите телевизор кабелем Ethernet вместо перегруженного Wi-Fi 2.4 ГГц, выберите аппаратное декодирование HEVC/H.265 и установите DNS 1.1.1.1. Для стабильного 4K достаточно 25–30 Мбит/с.',
+  },
+  {
+    question: 'Сколько стоит стабильный персональный плейлист с гарантией 24 часа?',
+    answer:
+      'Доступны 4 прозрачных тарифа: €8 на 1 месяц для проверки, €20 на 3 месяца, €30 на 6 месяцев и €55 на 12 месяцев (€4.58/мес — лучший выбор). Все тарифы включают гарантию возврата 24 часа.',
+  },
+];
+
+const appGuides = [
+  {
+    id: 'tivimate',
+    label: 'TiviMate (Android TV)',
+    steps: [
+      'Установите TiviMate из Google Play на Android TV, Google TV или Firestick.',
+      'Выберите «Добавить плейлист» → «Xtream Codes» (рекомендуется для скорости).',
+      'Введите URL сервера, логин и пароль, полученные от нас в WhatsApp.',
+      'В разделе «Настройки → EPG» включите автообновление каждые 12 часов.',
+    ],
+  },
+  {
+    id: 'smarters',
+    label: 'IPTV Smarters Pro',
+    steps: [
+      'Откройте IPTV Smarters Pro на Android, Smart TV, iOS или Windows.',
+      'Нажмите «Login with Xtream Codes API».',
+      'Укажите любое имя профиля (например, Latvia 4K) и введите логин, пароль и URL.',
+      'Дождитесь загрузки категорий и включите аппаратный плеер (Hardware Decoder).',
+    ],
+  },
+  {
+    id: 'smarttv',
+    label: 'Samsung / LG Smart TV',
+    steps: [
+      'Откройте магазин приложений Samsung (Tizen) или LG (webOS) и установите IBO Player или SmartOne.',
+      'Запишите MAC-адрес и Device Key с экрана телевизора.',
+      'Отправьте эти данные нам в WhatsApp — мы удалённо привяжем ваш стабильный плейлист за 2 минуты.',
+      'Перезапустите приложение на телевизоре и наслаждайтесь 4K HDR без приставок.',
+    ],
+  },
+  {
+    id: 'vlc',
+    label: 'VLC / Kodi (ПК)',
+    steps: [
+      'Откройте VLC Media Player на Windows или macOS.',
+      'Нажмите «Медиа → Открыть URL» (Ctrl+N / Cmd+N).',
+      'Вставьте вашу персональную ссылку M3U Plus и нажмите «Воспроизвести».',
+      'Откройте окно плейлиста (Ctrl+L) для удобного переключения по категориям.',
+    ],
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="ru"
+  pageType="lander"
+  canonicalPath="/ru/iptv-pleylist"
+  breadcrumbs={[{ name: 'IPTV плейлист (M3U)', path: '/ru/iptv-pleylist' }]}
+  alternates={alternates}
+  reviews={reviews}
+  faqs={playlistFaqs}
+>
+  <Hero
+    lang="ru"
+    h1="IPTV плейлист (M3U) для Латвии — как получить, загрузить и обновить без зависаний"
+    lead="Персональный 4K IPTV плейлист в форматах M3U и Xtream Codes с маршрутизацией Anti-Freeze™ через балтийские узлы. Мгновенная выдача в WhatsApp за 2 минуты и помощь с TiviMate."
+    aiSummaryTitle="Короткий ответ · Что такое IPTV плейлист"
+    aiSummaryText="IPTV плейлист — это персональная ссылка M3U или доступ Xtream Codes, которая связывает ваш Smart TV, TiviMate или Firestick с серверами 4K-вещания через интернет. В отличие от нестабильных открытых списков, выделенный плейлист обеспечивает 99.9% аптайм, точный EPG и защиту от буферизации."
+    heroAlt="Интерфейс настройки IPTV плейлиста M3U и Xtream Codes на 4K Smart TV и планшете в Латвии"
+    primaryCtaHref="#pricing"
+    primaryCtaLabel="Выбрать тариф плейлиста (от €8)"
+    secondaryCtaLabel="Получить плейлист в WhatsApp"
+    jumpLinks={[
+      { href: '#formats', label: 'M3U vs Xtream Codes' },
+      { href: '#setup-tabs', label: 'Инструкции по плеерам' },
+      { href: '#troubleshooting', label: 'Устранение буферизации' },
+      { href: '#pricing', label: 'Тарифы (€8–€55)' },
+      { href: '#faq', label: 'Частые вопросы' },
+    ]}
+  />
+
+  <LiveScores lang="ru" />
+
+  <section id="formats" class="py-16 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Сравнение протоколов</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          M3U против Xtream Codes и Portal URL: что выбрать?
+        </h2>
+        <p class="mt-2 text-sm text-neutral-300">
+          Сравните три формата подключения, чтобы подобрать самый быстрый вариант для вашего устройства. Подробный разбор также читайте в нашем <a href="/guides/m3u-ili-xtream-codes-tivimate" class="text-secondary underline hover:text-emerald-300">техническом гайде по TiviMate</a>.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#0d0d16]">
+        <table class="w-full text-left text-sm min-w-[680px]">
+          <thead class="bg-white/5 text-xs uppercase tracking-wider text-neutral-300">
+            <tr>
+              <th class="px-5 py-3.5 font-bold">Параметр</th>
+              <th class="px-5 py-3.5 font-bold text-secondary">Xtream Codes API (Рекомендуем)</th>
+              <th class="px-5 py-3.5 font-bold">M3U Plus URL</th>
+              <th class="px-5 py-3.5 font-bold">Stalker / Portal URL</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/8 text-neutral-200">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Удобство ввода с пульта</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Высокое (сервер + логин + пароль)</td>
+              <td class="px-5 py-3.5">Длинная ссылка (удобнее через QR/веб)</td>
+              <td class="px-5 py-3.5">Привязка по MAC-адресу</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Автообновление EPG</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Мгновенная синхронизация по API</td>
+              <td class="px-5 py-3.5">Требует отдельной XMLTV ссылки</td>
+              <td class="px-5 py-3.5">Встроено в портал</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Лучшие приложения</td>
+              <td class="px-5 py-3.5">TiviMate, IPTV Smarters, IBO, UHF</td>
+              <td class="px-5 py-3.5">VLC, Kodi, OttPlayer</td>
+              <td class="px-5 py-3.5">Приставки MAG, STB Emulator</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Нагрузка на память ТВ</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Минимальная (быстрый старт)</td>
+              <td class="px-5 py-3.5">Выше на старых Smart TV</td>
+              <td class="px-5 py-3.5">Низкая</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup-tabs" class="py-14 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Пошаговая установка</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          Как добавить IPTV плейлист на ваше устройство
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Выбор IPTV плеера">
+        {appGuides.map((g, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-tab-target={g.id}
+            class:list={[
+              'app-tab-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer',
+              i === 0
+                ? 'bg-primary text-white'
+                : 'border border-white/15 bg-white/5 text-neutral-200 hover:bg-white/10',
+            ]}
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        {appGuides.map((g, i) => (
+          <div data-tab-panel={g.id} class:list={[i !== 0 && 'hidden']}>
+            <h3 class="font-display text-xl font-bold text-white mb-4">{g.label}</h3>
+            <ol class="space-y-3 text-sm text-neutral-200">
+              {g.steps.map((step, sIdx) => (
+                <li class="flex items-start gap-3">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary/20 border border-secondary/40 text-xs font-extrabold text-emerald-300">
+                    {sIdx + 1}
+                  </span>
+                  <span class="pt-0.5">{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <p class="text-xs text-neutral-300">
+                Не публикуйте и не используйте открытые пиратские списки — подключите защищённый персональный доступ.
+              </p>
+              <a
+                href={trialWa}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl bg-primary px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-primary-light transition-colors"
+              >
+                Получить плейлист в WhatsApp
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="troubleshooting" class="py-14 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/25 border border-primary/40 text-secondary">
+            <Wrench class="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">
+              Решение частых проблем: плейлист не грузится, нет EPG, буферизация
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-300">Быстрая диагностика для сетей Tet, Balticom, Bite и LMT в Латвии</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2 flex items-center gap-2">
+              <CheckCircle2 class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+              <span>Плейлист не открывается</span>
+            </h3>
+            <p class="text-neutral-300 text-xs leading-relaxed">
+              Проверьте отсутствие пробелов в URL и регистр букв в пароле. В TiviMate предпочтите вход через Xtream Codes вместо длинной M3U строки.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2 flex items-center gap-2">
+              <CheckCircle2 class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+              <span>Пропал телегид EPG</span>
+            </h3>
+            <p class="text-neutral-300 text-xs leading-relaxed">
+              Очистите кэш EPG в плеере, проверьте часовой пояс (EET / Рига +2/+3) и нажмите принудительное обновление EPG.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2 flex items-center gap-2">
+              <CheckCircle2 class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+              <span>Зависания вечером</span>
+            </h3>
+            <p class="text-neutral-300 text-xs leading-relaxed">
+              Переведите Smart TV с Wi-Fi 2.4 ГГц на 5 ГГц или Ethernet-кабель и укажите публичный DNS 1.1.1.1 на роутере.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3 text-xs">
+          <a href="/ru/iptv-provaydery-latvia" class="text-secondary font-semibold hover:underline">→ Сравнение IPTV провайдеров в Латвии</a>
+          <a href="/guides/m3u-ili-xtream-codes-tivimate" class="text-secondary font-semibold hover:underline">→ Подробный гайд M3U vs Xtream в TiviMate</a>
+          <a href="/" class="text-neutral-300 hover:text-white">→ Versija latviešu valodā (IPTV Latvija)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingCard lang="ru" />
+  <UserReviewsSection lang="ru" reviewIndices={playlistReviewIndices} />
+  <FAQSection lang="ru" faqs={playlistFaqs} />
+  <CTASection lang="ru" />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const btns = Array.from(document.querySelectorAll('.app-tab-btn'));
+    const panels = Array.from(document.querySelectorAll('[data-tab-panel]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-target');
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'app-tab-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer bg-primary text-white'
+            : 'app-tab-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer border border-white/15 bg-white/5 text-neutral-200 hover:bg-white/10';
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-tab-panel') !== target);
+        });
+      });
+    });
+  })();
+</script>

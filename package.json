@@ -1,0 +1,30 @@
+{
+  "name": "iptv-latvia",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "IPTV Latvija — 4K Ultra HD straumēšanas infrastruktūra Latvijā",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "pages:dev": "npx wrangler pages dev dist",
+    "deploy": "CLOUDFLARE_ACCOUNT_ID=dd027a8ac325744f5e49d5f7e5483948 npx wrangler pages deploy dist --project-name=iptv-latvia --branch=main",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.1",
+    "lucide-astro": "^0.556.0",
+    "sharp": "^0.34.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

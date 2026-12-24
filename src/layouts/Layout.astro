@@ -1,0 +1,117 @@
+---
+import BaseHead, { type HreflangAlternate } from '../components/BaseHead.astro';
+import StickyHeader from '../components/StickyHeader.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ExitPopup from '../components/ExitPopup.astro';
+import GroupsPopup from '../components/GroupsPopup.astro';
+import SocialPopup from '../components/SocialPopup.astro';
+import { SITE, type Lang } from '../config/site';
+import type { BreadcrumbItem, SchemaReviewItem } from '../components/seo/ServerSchema.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  pageType: 'home' | 'lander' | 'city' | 'article' | 'comparison' | 'livescore' | 'legal';
+  canonicalPath?: string;
+  image?: { url: string; width?: number; height?: number; caption?: string };
+  breadcrumbs?: BreadcrumbItem[];
+  alternates?: HreflangAlternate[];
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  authorRole?: string;
+  articleSection?: string;
+  articleKeywords?: string;
+  wordCount?: number;
+  cityName?: string;
+  reviews?: SchemaReviewItem[];
+  faqs?: Array<{ question: string; answer: string }>;
+  noindex?: boolean;
+  hidePopups?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang = 'lv',
+  pageType,
+  canonicalPath,
+  image,
+  breadcrumbs,
+  alternates,
+  datePublished,
+  dateModified,
+  authorName,
+  authorRole,
+  articleSection,
+  articleKeywords,
+  wordCount,
+  cityName,
+  reviews,
+  faqs,
+  noindex = false,
+  hidePopups = false,
+} = Astro.props;
+
+const htmlLang = SITE.localeMap[lang];
+const skipLabel =
+  lang === 'ru'
+    ? 'Перейти к основному содержанию'
+    : lang === 'en'
+      ? 'Skip to main content'
+      : 'Pāriet uz galveno saturu';
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      lang={lang}
+      pageType={pageType}
+      canonicalPath={canonicalPath}
+      image={image}
+      breadcrumbs={breadcrumbs}
+      alternates={alternates}
+      datePublished={datePublished}
+      dateModified={dateModified}
+      authorName={authorName}
+      authorRole={authorRole}
+      articleSection={articleSection}
+      articleKeywords={articleKeywords}
+      wordCount={wordCount}
+      cityName={cityName}
+      reviews={reviews}
+      faqs={faqs}
+      noindex={noindex}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#07070c] text-neutral-100 bg-mesh selection:bg-primary/40 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      {skipLabel}
+    </a>
+
+    <StickyHeader lang={lang} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <FloatingWhatsApp lang={lang} />
+
+    {!hidePopups && !noindex && (
+      <>
+        <ExitPopup lang={lang} />
+        <GroupsPopup lang={lang} />
+        <SocialPopup lang={lang} />
+      </>
+    )}
+  </body>
+</html>

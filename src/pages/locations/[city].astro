@@ -1,0 +1,248 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import { CITIES, type CityData } from '../../data/cities';
+import { buildWhatsAppLink } from '../../config/site';
+import { Activity, CheckCircle2, MapPin, MessageCircle, Server, ShieldCheck, Star } from 'lucide-astro';
+
+export function getStaticPaths() {
+  return CITIES.map((city) => ({
+    params: { city: city.slug },
+    props: { city },
+  }));
+}
+
+interface Props {
+  city: CityData;
+}
+
+const { city } = Astro.props;
+const waHref = buildWhatsAppLink(`Sveiki! Vēlos aktivizēt 4K IPTV pilsētā ${city.name}.`);
+const otherCities = CITIES.filter((c) => c.slug !== city.slug);
+---
+
+<Layout
+  title={city.metaTitle}
+  description={city.metaDescription}
+  lang="lv"
+  pageType="city"
+  cityName={city.name}
+  canonicalPath={`/locations/${city.slug}`}
+  breadcrumbs={[
+    { name: 'Pilsētas', path: '/locations' },
+    { name: city.name, path: `/locations/${city.slug}` },
+  ]}
+  faqs={city.cityFaqs}
+>
+  <section class="pt-12 pb-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-neutral-300">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-secondary">Sākums</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/locations" class="hover:text-secondary">Pilsētas</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-white font-semibold">{city.name}</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-secondary/35 bg-secondary/10 px-3.5 py-1 text-xs font-extrabold text-emerald-300">
+            <MapPin class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{city.region} • Vidējais ping: {city.avgLatencyMs}</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            IPTV {city.name} — 4K HDR stabilitāte un vietējo ISP optimizācija
+          </h1>
+
+          <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+            {city.heroSummary}
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              href="#pricing"
+              class="inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-light transition-colors"
+            >
+              <span>Skatīt EUR cenas ({city.name})</span>
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              <MessageCircle class="h-4 w-4 text-secondary" aria-hidden="true" />
+              <span>Aktivizēt WhatsApp 2 minūtēs</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 glass-panel rounded-3xl p-6 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-secondary">Reģionālais tīkla profils</p>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-white/10">
+              <dt class="text-neutral-300">Tuvākais IXP mezgls</dt>
+              <dd class="font-bold text-white text-right">{city.nearestIXP}</dd>
+            </div>
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-white/10">
+              <dt class="text-neutral-300">Tipiskais latentums</dt>
+              <dd class="font-extrabold text-secondary">{city.avgLatencyMs}</dd>
+            </div>
+            <div class="flex justify-between gap-2 pb-2.5 border-b border-white/10">
+              <dt class="text-neutral-300">Iedzīvotāju zona</dt>
+              <dd class="font-semibold text-white">{city.population}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-neutral-300">Darbspējas SLA</dt>
+              <dd class="font-bold text-amber-300">99.9% Anti-Freeze™</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local ISPs & Router Tuning -->
+  <section class="py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Vietējie interneta operatori</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          ISP saderība un DNS iestatījumi pilsētā {city.name}
+        </h2>
+        <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">{city.networkNarrative}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {city.localISPs.map((isp) => (
+          <article class="glass-panel rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                <Server class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+                <span>{isp.name}</span>
+              </h3>
+              <span class="rounded-lg bg-secondary/15 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+                {isp.typicalSpeed}
+              </span>
+            </div>
+            <p class="text-xs font-semibold text-neutral-300 mb-3">{isp.tech}</p>
+            <p class="text-sm text-neutral-200 leading-relaxed border-t border-white/8 pt-3">
+              {isp.dnsTip}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Regional Latency Benchmark Table -->
+  <section class="py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-2xl font-extrabold text-white mb-4 flex items-center gap-2">
+            <Activity class="h-5 w-5 text-secondary" aria-hidden="true" />
+            <span>Maršrutēšanas un aiztures mērījumi ({city.name})</span>
+          </h2>
+          <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#0d0d16]">
+            <table class="w-full text-left text-sm min-w-[520px]">
+              <thead class="bg-white/5 text-xs uppercase tracking-wider text-neutral-300">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Maršruts</th>
+                  <th class="px-4 py-3 font-bold">Vid. ping</th>
+                  <th class="px-4 py-3 font-bold">Jitter</th>
+                  <th class="px-4 py-3 font-bold">Stabilitāte</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/8 text-neutral-200">
+                {city.latencyBenchmarks.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-white">{row.route}</td>
+                    <td class="px-4 py-3 font-bold text-secondary">{row.avgMs}</td>
+                    <td class="px-4 py-3">{row.jitterMs}</td>
+                    <td class="px-4 py-3 text-emerald-300 font-semibold">{row.stability}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="font-display text-lg font-bold text-white mb-2 flex items-center gap-2">
+              <ShieldCheck class="h-5 w-5 text-secondary shrink-0" aria-hidden="true" />
+              <span>Spēļu vakaru slodzes balansēšana</span>
+            </h3>
+            <p class="text-sm text-neutral-300 leading-relaxed">{city.localSportsContext}</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="font-display text-base font-bold text-white mb-3">
+              Apkalpotās apkaimes un rajoni ({city.name})
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {city.districts.map((d) => (
+                <span class="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-200">
+                  {d}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Resident Review -->
+  <section class="py-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <article class="glass-panel rounded-3xl p-6 sm:p-8 border-accent/25">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-1 text-amber-400" aria-label="5 no 5">
+            {Array.from({ length: 5 }).map(() => (
+              <Star class="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+            ))}
+          </div>
+          <span class="text-xs text-neutral-300">{city.cityReview.datePublished}</span>
+        </div>
+        <p class="text-base sm:text-lg text-white leading-relaxed font-medium">
+          “{city.cityReview.text}”
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-300 pt-4 border-t border-white/10">
+          <span class="font-bold text-white flex items-center gap-1.5">
+            <span>{city.cityReview.author}</span>
+            <CheckCircle2 class="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+            <span class="font-normal text-neutral-300">— {city.cityReview.district}</span>
+          </span>
+          <span class="rounded-lg bg-white/8 px-2.5 py-1 font-semibold text-neutral-200">{city.cityReview.plan}</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <PricingCard lang="lv" heading={`IPTV ${city.name} cenas — izvēlieties savu 4K plānu`} />
+  <FAQSection lang="lv" heading={`Biežāk uzdotie jautājumi par IPTV — ${city.name}`} faqs={city.cityFaqs} />
+
+  <section class="py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-bold text-white">Skatīt arī citas Latvijas pilsētas:</p>
+        <div class="flex flex-wrap gap-2">
+          {otherCities.map((oc) => (
+            <a href={`/locations/${oc.slug}`} class="rounded-xl border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-200 hover:border-secondary hover:text-white">
+              IPTV {oc.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection lang="lv" />
+</Layout>

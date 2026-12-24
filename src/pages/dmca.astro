@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+const title = `DMCA un autortiesību politika | ${SITE.brandName}`;
+const description = `${SITE.brandName} DMCA autortiesību ievērošanas procedūra, aizsardzības principi un oficiālu paziņojumu iesniegšanas kārtība vietnē ${SITE.domain}.`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/dmca"
+  breadcrumbs={[{ name: 'DMCA politika', path: '/dmca' }]}
+  hidePopups={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 prose prose-invert prose-neutral max-w-none">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">DMCA un autortiesību politika</h1>
+
+    <p>
+      {SITE.brandName} ({SITE.domain}) ciena intelektuālā īpašuma tiesības un reaģē uz visiem pamatotiem autortiesību paziņojumiem saskaņā ar ES Autortiesību direktīvu un DMCA principiem.
+    </p>
+
+    <h2>1. Saturs vietnē</h2>
+    <p>
+      Šī tīmekļa vietne neuzglabā, neizplata un nesatur nevienu aizsargātu video failu, publisku M3U sarakstu vai trešo pušu raidorganizāciju logotipus. Mūsu spēļu rezultātu centrs (<code>/livescore</code>) rāda vienīgi publiskus sporta rezultātus un spēļu laikus informatīviem nolūkiem.
+    </p>
+
+    <h2>2. Paziņojuma iesniegšana</h2>
+    <p>
+      Ja uzskatāt, ka kāds vietnes materiāls pārkāpj jūsu autortiesības, lūdzu, nosūtiet oficiālu paziņojumu uz <a href={`mailto:${SITE.emails.primary}`}>{SITE.emails.primary}</a> un kopiju uz <a href={`mailto:${SITE.emails.support}`}>{SITE.emails.support}</a>, norādot konkrēto URL, tiesību pamatojumu un kontaktinformāciju. Pamatotus pieprasījumus izskatām 24–48 stundu laikā.
+    </p>
+  </article>
+</Layout>

@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import LiveScores from '../../components/LiveScores.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getSchemaReviews } from '../../config/site';
+
+const title = 'IPTV for Expats in Latvia: Broadband & Firestick Guide';
+const description =
+  'Expat guide to IPTV in Latvia: Tet, Balticom, Bite & LMT 5G speed benchmarks, Firestick & Smart TV onboarding without residency contracts.';
+
+const alternates = [
+  { hreflang: 'en', path: '/en/iptv-latvia' },
+];
+
+const expatReviewIndices = [5, 0, 4];
+const reviews = getSchemaReviews('en', expatReviewIndices);
+
+const enFaqs = [
+  {
+    question: 'Do I need a Latvian residency ID or local bank contract to activate IPTV in Latvia?',
+    answer:
+      'No. Unlike legacy local telecom bundles that require a Latvian personal code and 24-month contract, our 4K IPTV plans activate digitally via WhatsApp in under 2 minutes with zero hardware rentals.',
+  },
+  {
+    question: 'Does IPTV Latvia work on Tet, Balticom, Bite, and LMT 5G connections?',
+    answer:
+      'Yes. Our Anti-Freeze™ edge nodes peer close to Riga LIX and Northern European routes, maintaining 2–10 ms ping across Tet fiber, Balticom, Bite, and LMT 5G home routers.',
+  },
+  {
+    question: 'Can expats watch English, Latvian, and Russian content on one device?',
+    answer:
+      'Yes. You get structured multi-language categories covering international live sports, European news, 4K cinema, and family entertainment with accurate EET EPG guides.',
+  },
+  {
+    question: 'What is the easiest device for expats in Riga or Jurmala?',
+    answer:
+      'Amazon Fire TV Stick 4K and Android TV boxes paired with TiviMate are the most portable choices—simply plug into any furnished apartment TV. Samsung, LG Smart TV, and Apple TV are also fully supported.',
+  },
+  {
+    question: 'How much does IPTV in Latvia cost?',
+    answer:
+      'We offer four flat EUR plans with zero auto-renewal: €55 for 12 months (€4.58/mo Best Value), €30 for 6 months, €20 for 3 months, or €8 for 1 month.',
+  },
+  {
+    question: 'How does the 24-hour refund policy work?',
+    answer:
+      'Every subscription includes a strict 24-hour money-back guarantee from activation so you can verify 4K stability on your home internet risk-free.',
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="en"
+  pageType="lander"
+  canonicalPath="/en/iptv-latvia"
+  breadcrumbs={[{ name: 'Expat Guide', path: '/en/iptv-latvia' }]}
+  alternates={alternates}
+  reviews={reviews}
+  faqs={enFaqs}
+>
+  <Hero
+    lang="en"
+    h1="IPTV for Expats in Latvia: Broadband, Smart TV & Firestick Setup Guide"
+    lead="No 24-month local telco contracts or set-top box rentals. Stream 4K HDR live sports, international events, and cinema on your own Smart TV, Firestick, or Apple TV with 99.9% uptime."
+    aiSummaryTitle="Quick Summary · IPTV Latvia for Expats"
+    aiSummaryText="IPTV in Latvia lets expats, students, and international households stream 4K HDR live sports and multi-language entertainment over standard Tet, Balticom, Bite, or LMT broadband. Instant M3U/Xtream Codes activation takes under 2 minutes with flat EUR plans from €8/month to €55/year."
+    heroAlt="IPTV Latvia 4K Smart TV, tablet and smartphone streaming dashboard — expat-friendly 4K HDR infrastructure"
+    jumpLinks={[
+      { href: '#expat-matrix', label: 'Broadband & Content Matrix' },
+      { href: '#pricing', label: 'EUR Pricing (€8–€55)' },
+      { href: '#devices', label: 'Firestick & Smart TV' },
+      { href: '#reviews', label: 'Expat Reviews' },
+      { href: '#faq', label: 'FAQs' },
+    ]}
+  />
+
+  <LiveScores lang="en" />
+
+  <section id="expat-matrix" class="py-16 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Expat &amp; Visitor Readiness</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          IPTV Latvia Broadband &amp; ISP Compatibility Benchmarks
+        </h2>
+        <p class="mt-2 text-sm text-neutral-300">
+          Moving into a rental apartment in Riga, Jurmala, or Liepaja? Check how our 4K HEVC streams perform across Latvia’s main fiber and 5G providers, or read our full <a href="/guides/iptv-firestick-smart-tv-latvia-setup" class="text-secondary underline">Firestick &amp; Smart TV Latvia setup guide</a>.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#0d0d16]">
+        <table class="w-full text-left text-sm min-w-[680px]">
+          <thead class="bg-white/5 text-xs uppercase tracking-wider text-neutral-300">
+            <tr>
+              <th class="px-5 py-3.5 font-bold">Latvian ISP</th>
+              <th class="px-5 py-3.5 font-bold">Typical Speed</th>
+              <th class="px-5 py-3.5 font-bold">Avg Ping to Baltic Edge</th>
+              <th class="px-5 py-3.5 font-bold">Recommended Setup Tip</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/8 text-neutral-200">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Tet Fiber (FTTH)</td>
+              <td class="px-5 py-3.5">300–1000 Mbps</td>
+              <td class="px-5 py-3.5 text-secondary font-bold">2–5 ms</td>
+              <td class="px-5 py-3.5">Use 5 GHz Wi-Fi or Ethernet + Cloudflare DNS 1.1.1.1</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Balticom Fiber</td>
+              <td class="px-5 py-3.5">500–1000 Mbps</td>
+              <td class="px-5 py-3.5 text-secondary font-bold">2–4 ms</td>
+              <td class="px-5 py-3.5">Direct LIX peering — instant channel zapping on TiviMate</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Bite Latvija (Fiber / 5G)</td>
+              <td class="px-5 py-3.5">100–500 Mbps</td>
+              <td class="px-5 py-3.5 text-secondary font-bold">4–9 ms</td>
+              <td class="px-5 py-3.5">Enable HEVC hardware decoding on Firestick 4K / Apple TV</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">LMT 5G Home Router</td>
+              <td class="px-5 py-3.5">150–600 Mbps</td>
+              <td class="px-5 py-3.5 text-secondary font-bold">6–12 ms</td>
+              <td class="px-5 py-3.5">Place router near window; set TiviMate buffer to Normal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3 text-xs">
+        <a href="/en" class="text-secondary font-semibold hover:underline">← Back to IPTV Latvia English Homepage</a>
+        <a href="/guides/iptv-firestick-smart-tv-latvia-setup" class="text-secondary font-semibold hover:underline">→ Read: IPTV Firestick &amp; Smart TV Latvia Guide</a>
+        <a href="/ru/iptv-pleylist" class="text-neutral-300 hover:text-white">→ Russian M3U Playlist Setup (/ru/iptv-pleylist)</a>
+        <a href="/ru/iptv-provaydery-latvia" class="text-neutral-300 hover:text-white">→ Provider Comparison (/ru/iptv-provaydery-latvia)</a>
+        <a href="/" class="text-neutral-300 hover:text-white">→ Latvian Homepage (IPTV Latvija)</a>
+      </div>
+    </div>
+  </section>
+
+  <PricingCard lang="en" heading="IPTV Latvia Pricing: Choose Your 4K Plan" />
+  <ProcessSteps lang="en" />
+  <SupportedDevices lang="en" />
+  <UserReviewsSection lang="en" reviewIndices={expatReviewIndices} />
+  <FAQSection lang="en" faqs={enFaqs} />
+  <CTASection lang="en" />
+</Layout>

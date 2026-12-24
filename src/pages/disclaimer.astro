@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+const title = `Atruna (Disclaimer) | ${SITE.brandName}`;
+const description = `Juridiskā atruna par tehniskajiem ceļvežiem, tīkla latentuma mērījumiem, preču zīmēm un tirgus salīdzinājumiem vietnē ${SITE.domain}.`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/disclaimer"
+  breadcrumbs={[{ name: 'Atruna', path: '/disclaimer' }]}
+  hidePopups={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 prose prose-invert prose-neutral max-w-none">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Juridiskā atruna</h1>
+
+    <p>
+      Visa informācija vietnē <strong>{SITE.domain}</strong>, tostarp tehniskās instrukcijas (TiviMate, Smart TV, Firestick, DNS iestatījumi), pilsētu tīkla latentuma mērījumi un tirgus salīdzinājumi, tiek sniegta informatīviem un izglītojošiem mērķiem.
+    </p>
+
+    <h2>Preču zīmes</h2>
+    <p>
+      Visi ierīču, operētājsistēmu un interneta pakalpojumu sniedzēju nosaukumi (piemēram, Samsung, LG, Android TV, Apple TV, Tet, LMT, Bite) pieder to attiecīgajiem īpašniekiem un tiek minēti tikai tehniskās saderības aprakstam. {SITE.brandName} nav saistīts ar šīm trešajām pusēm.
+    </p>
+
+    <h2>Lietotāja atbildība</h2>
+    <p>
+      Lietotājs ir atbildīgs par vietējo normatīvo aktu ievērošanu savā atrašanās valstī un atbilstoša interneta pieslēguma (vismaz 25 Mbps 4K straumēšanai) nodrošināšanu.
+    </p>
+  </article>
+</Layout>

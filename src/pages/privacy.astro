@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+const title = `Privātuma politika (VDAR / GDPR) | ${SITE.brandName}`;
+const description = `Kā ${SITE.brandName} (${SITE.domain}) apstrādā un aizsargā jūsu personas datus saskaņā ar Eiropas Savienības Vispārīgo datu aizsardzības regulu (GDPR).`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/privacy"
+  breadcrumbs={[{ name: 'Privātuma politika', path: '/privacy' }]}
+  hidePopups={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 prose prose-invert prose-neutral max-w-none">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Privātuma politika</h1>
+    <p class="text-sm text-neutral-300">Pēdējo reizi atjaunināta: 2026. gada 1. decembrī</p>
+
+    <h2>1. Datu pārzinis un darbības joma</h2>
+    <p>
+      Šī privātuma politika apraksta, kā <strong>{SITE.brandName}</strong> ({SITE.domain}) vāc, izmanto un aizsargā informāciju, kad apmeklējat mūsu tīmekļa vietni vai sazināties ar mūsu 24/7 atbalstu. Mēs ievērojam Eiropas Savienības Vispārīgo datu aizsardzības regulu (VDAR / GDPR).
+    </p>
+
+    <h2>2. Kādus datus mēs apstrādājam</h2>
+    <ul>
+      <li><strong>Saziņas dati:</strong> vārds, e-pasta adrese vai WhatsApp tālruņa numurs, ko brīvprātīgi sniedzat, pieprasot aktivizāciju vai tehnisko palīdzību.</li>
+      <li><strong>Tehniskie ierīces dati:</strong> ierīces tips (piem., Smart TV, Android TV, Firestick), lai sniegtu precīzu konfigurācijas atbalstu.</li>
+      <li><strong>Vietējā pārlūka glabātuve (localStorage):</strong> tikai tehniski iestatījumi (piem., lai paziņojumi netiktu rādīti atkārtoti 24 stundu laikā).</li>
+    </ul>
+
+    <h2>3. Datu glabāšana un neizpaušana trešajām pusēm</h2>
+    <p>
+      Mēs nepārdodam, neiznomājam un nenododam klientu datus reklāmas tīkliem. Jūsu dati tiek izmantoti vienīgi konta aktivizēšanai, tehniskajam atbalstam un likumā noteikto pienākumu izpildei.
+    </p>
+
+    <h2>4. Jūsu GDPR tiesības</h2>
+    <p>
+      Jums ir tiesības pieprasīt piekļuvi saviem datiem, to labošanu vai dzēšanu. Lai izmantotu savas tiesības, rakstiet uz <a href={`mailto:${SITE.emails.primary}`}>{SITE.emails.primary}</a> vai <a href={`mailto:${SITE.emails.support}`}>{SITE.emails.support}</a>.
+    </p>
+  </article>
+</Layout>

@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import LiveScores from '../components/LiveScores.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import PricingCard from '../components/PricingCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SupportedDevices from '../components/SupportedDevices.astro';
+import UserReviewsSection from '../components/UserReviewsSection.astro';
+import ReferralBanner from '../components/ReferralBanner.astro';
+import CitiesList from '../components/CitiesList.astro';
+import LatestGuidesStrip from '../components/LatestGuidesStrip.astro';
+import FAQSection from '../components/FAQSection.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getSchemaReviews } from '../config/site';
+
+const title = 'IPTV Latvija — 4K HDR stabilitāte un cenas no €4.58/mēn.';
+const description =
+  'IPTV Latvijā ar 99.9% Anti-Freeze™ darbspēju, 4K Ultra HD sportu un kino, 2 minūšu aktivizāciju Smart TV un Firestick, un 24h garantiju.';
+
+const alternates = [
+  { hreflang: 'lv-LV', path: '/' },
+  { hreflang: 'ru-LV', path: '/ru/iptv-provaydery-latvia' },
+  { hreflang: 'en', path: '/en' },
+  { hreflang: 'x-default', path: '/' },
+];
+
+const homeFaqs = [
+  {
+    question: 'Kas ir IPTV Latvijā un kā tas darbojas bez dekodera?',
+    answer:
+      'IPTV (Internet Protocol Television) piegādā tiešraides sportu, 4K kino un TV saturu tieši caur jūsu mājas optisko vai 5G internetu. Atšķirībā no tradicionālās kabeļtelevīzijas nav vajadzīgi papildu kabeļi vai dekodera noma — pietiek ar Smart TV, Android TV, Firestick vai Apple TV lietotni.',
+  },
+  {
+    question: 'Cik maksā 4K IPTV abonements Latvijā?',
+    answer:
+      'Mūsu cenas ir fiksētas bez automātiskas pagarināšanas: 12 mēnešu plāns maksā €55 (€4.58/mēn. — izdevīgākā izvēle), 6 mēnešu plāns €30, 3 mēnešu plāns €20 un 1 mēneša testa plāns €8.',
+  },
+  {
+    question: 'Vai IPTV Latvija darbojas Tet, Balticom, Bite un LMT tīklos?',
+    answer:
+      'Jā. Mūsu Anti-Freeze™ malas serveri izmanto zema latentuma maršrutēšanu caur LIX un Eiropas CDN mezgliem, nodrošinot 2–10 ms aizturi visos lielākajos Latvijas optiskajos un 5G tīklos.',
+  },
+  {
+    question: 'Cik ātri notiek aktivizācija pēc pasūtījuma?',
+    answer:
+      'Aktivizācija notiek digitāli līdz 2 minūtēm. Pēc saziņas WhatsApp (+1 803 658-2620) jūs saņemat gatavus Xtream Codes vai M3U datus kopā ar vienkāršu soli-pa-solim instrukciju jūsu ierīcei.',
+  },
+  {
+    question: 'Kā darbojas 24 stundu naudas atmaksas garantija?',
+    answer:
+      'Katram plānam ir spēkā stingra 24 stundu naudas atmaksas garantija no aktivizācijas brīža. Ja pirmajās 24 stundās rodas tehniska nesaderība ar jūsu ierīci un atbalsts to nevar atrisināt, atmaksājam pilnu summu.',
+  },
+  {
+    question: 'Kādas lietotnes ieteicamas Samsung, LG Smart TV un Firestick?',
+    answer:
+      'Android TV un Firestick 4K lietotājiem iesakām TiviMate vai IPTV Smarters Pro, Samsung Tizen un LG webOS televizoriem — IBO Player vai SmartOne, bet Apple TV — UHF vai GSE Smart IPTV.',
+  },
+];
+
+const reviews = getSchemaReviews('lv');
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="home"
+  canonicalPath="/"
+  alternates={alternates}
+  reviews={reviews}
+  faqs={homeFaqs}
+>
+  <Hero
+    lang="lv"
+    h1="IPTV Latvijā — 4K HDR stabilitāte, cenas un pieslēgšana Smart TV, Android TV un Firestick"
+    lead="Izbaudiet nepārtrauktu 4K Ultra HD sporta tiešraižu un kino kvalitāti visā Latvijā ar Anti-Freeze™ malas maršrutēšanu, 99.9% darbspēju un tūlītēju 2 minūšu aktivizāciju."
+    aiSummaryTitle="Īss skaidrojums · IPTV Latvija (2026)"
+    aiSummaryText="IPTV Latvijā nodrošina televīzijas un 4K HDR satura piegādi caur esošo optisko vai 5G internetu (Tet, Balticom, Bite, LMT) bez dekoderiem un ilgtermiņa līgumiem. Aktivizācija caur M3U vai Xtream Codes aizņem zem 2 minūtēm, ar caurspīdīgām cenām no €8 mēnesī līdz €55 gadā."
+    heroAlt="IPTV Latvija 4K Smart TV, planšetes un viedtālruņa tumšais interfeiss — Anti-Freeze HDR straumēšana Latvijā"
+    jumpLinks={[
+      { href: '#features', label: 'Priekšrocības' },
+      { href: '#pricing', label: 'Cenas (€8–€55)' },
+      { href: '#devices', label: 'Atbalstītās ierīces' },
+      { href: '#cities', label: 'Pilsētu tīkli' },
+      { href: '#faq', label: 'BUJ' },
+    ]}
+  />
+
+  <LiveScores lang="lv" />
+  <FeatureGrid lang="lv" heading="Kāpēc izvēlēties IPTV Latvija 4K infrastruktūru" />
+  <PricingCard lang="lv" heading="IPTV Latvija cenas — izvēlieties savu 4K plānu" />
+  <ReferralBanner lang="lv" />
+  <ProcessSteps lang="lv" />
+  <SupportedDevices lang="lv" />
+  <UserReviewsSection lang="lv" />
+  <CitiesList lang="lv" />
+  <LatestGuidesStrip />
+  <FAQSection lang="lv" faqs={homeFaqs} />
+  <ContactForm lang="lv" />
+</Layout>

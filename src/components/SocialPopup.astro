@@ -1,0 +1,107 @@
+---
+import type { Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { CheckCircle2, X } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+
+const eventsByLang: Record<Lang, Array<{ name: string; city: string; plan: string }>> = {
+  lv: [
+    { name: 'Jānis B.', city: 'Rīga', plan: '12 mēnešu plānu (€55)' },
+    { name: 'Anna K.', city: 'Daugavpils', plan: '6 mēnešu plānu (€30)' },
+    { name: 'Edgars M.', city: 'Liepāja', plan: '12 mēnešu plānu (€55)' },
+    { name: 'Laura S.', city: 'Jelgava', plan: '3 mēnešu plānu (€20)' },
+    { name: 'Oskars V.', city: 'Jūrmala', plan: '12 mēnešu plānu (€55)' },
+  ],
+  ru: [
+    { name: 'Дмитрий К.', city: 'Рига', plan: 'план на 12 мес. (€55)' },
+    { name: 'Ольга С.', city: 'Даугавпилс', plan: 'план на 6 мес. (€30)' },
+    { name: 'Максим В.', city: 'Лиепая', plan: 'план на 12 мес. (€55)' },
+    { name: 'Ирина П.', city: 'Елгава', plan: 'план на 3 мес. (€20)' },
+    { name: 'Артём Н.', city: 'Юрмала', plan: 'план на 12 мес. (€55)' },
+  ],
+  en: [
+    { name: 'Mark T.', city: 'Riga', plan: '12-Month Plan (€55)' },
+    { name: 'Elena R.', city: 'Jurmala', plan: '6-Month Plan (€30)' },
+    { name: 'Lukas D.', city: 'Liepaja', plan: '12-Month Plan (€55)' },
+    { name: 'Sofia M.', city: 'Jelgava', plan: '3-Month Plan (€20)' },
+    { name: 'Alex P.', city: 'Daugavpils', plan: '12-Month Plan (€55)' },
+  ],
+};
+---
+
+<div
+  id="social-proof-toast"
+  aria-live="polite"
+  data-events={JSON.stringify(eventsByLang[lang])}
+  data-verb={t.popups.socialRecent}
+  data-time={t.popups.socialTime}
+  class="fixed bottom-5 left-5 z-20 hidden max-w-[300px] rounded-2xl border border-white/12 bg-[#0e0e18]/95 px-4 py-3 shadow-xl backdrop-blur-lg"
+>
+  <div class="flex items-start gap-2.5">
+    <CheckCircle2 class="h-4 w-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+    <div class="text-xs leading-snug text-neutral-200 pr-4" id="social-proof-body"></div>
+    <button
+      type="button"
+      id="social-proof-close"
+      aria-label={t.popups.closeLabel}
+      class="text-neutral-400 hover:text-white shrink-0"
+    >
+      <X class="h-3.5 w-3.5" aria-hidden="true" />
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const toast = document.getElementById('social-proof-toast');
+    const body = document.getElementById('social-proof-body');
+    const closeBtn = document.getElementById('social-proof-close');
+    if (!toast || !body) return;
+
+    const DISMISS_KEY = 'iptv_lv_toast_dismissed';
+    const POPUP_KEY = 'iptv_lv_popup_last_shown';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let dismissed = false;
+    try {
+      dismissed = Date.now() - Number(localStorage.getItem(DISMISS_KEY) || '0') < DAY_MS;
+    } catch {}
+    if (dismissed) return;
+
+    closeBtn?.addEventListener('click', () => {
+      dismissed = true;
+      toast.classList.add('hidden');
+      try {
+        localStorage.setItem(DISMISS_KEY, String(Date.now()));
+      } catch {}
+    });
+
+    const events = JSON.parse(toast.getAttribute('data-events') || '[]');
+    const verb = toast.getAttribute('data-verb') || '';
+    const timeTxt = toast.getAttribute('data-time') || '';
+    if (!events.length) return;
+
+    const showOne = () => {
+      if (dismissed) return;
+      const groupsVisible = !document.getElementById('groups-slide-card')?.classList.contains('hidden');
+      const exitVisible = !document.getElementById('exit-intent-modal')?.classList.contains('hidden');
+      if (groupsVisible || exitVisible) return;
+      try {
+        if (Date.now() - Number(localStorage.getItem(POPUP_KEY) || '0') < 60000) return;
+      } catch {}
+
+      const pick = events[Math.floor(Math.random() * events.length)];
+      body.textContent = `${pick.name} (${pick.city}) ${verb} ${pick.plan} • ${timeTxt}`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 6000);
+    };
+
+    setTimeout(showOne, 12000);
+  })();
+</script>

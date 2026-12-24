@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+
+const title = `24 stundu naudas atmaksas politika | ${SITE.brandName}`;
+const description = `Skaidra 24 stundu naudas atmaksas garantija visiem ${SITE.brandName} plāniem. Uzziniet pieprasīšanas kārtību un nosacījumus.`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/refund"
+  breadcrumbs={[{ name: '24h atmaksas politika', path: '/refund' }]}
+  hidePopups={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 prose prose-invert prose-neutral max-w-none">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">24 stundu naudas atmaksas politika</h1>
+
+    <div class="not-prose my-6 rounded-2xl border border-secondary/35 bg-secondary/10 p-5 text-sm text-emerald-200">
+      <strong>Svarīgs noteikums:</strong> Tiesības uz pilnu naudas atmaksu ir spēkā stingri <strong>24 stundas</strong> no abonementa aktivizācijas brīža. Pēc 24 stundu termiņa beigām digitālie abonementi netiek atmaksāti.
+    </div>
+
+    <h2>1. Atmaksas termiņš (tikai 24 stundas)</h2>
+    <p>
+      Visiem {SITE.brandName} plāniem (1, 3, 6 un 12 mēneši) tiek nodrošināta 24 stundu pārbaudes garantija. Ja pirmajās 24 stundās pēc piekļuves datu saņemšanas saskaraties ar tehnisku nesaderību vai pakalpojums neatbilst jūsu gaidām, un mūsu 24/7 atbalsts nevar atrisināt situāciju, mēs veicam atmaksu.
+    </p>
+
+    <h2>2. Kā pieprasīt atmaksu 24 stundu laikā</h2>
+    <ol>
+      <li>Sazinieties ar mūsu komandu 24 stundu laikā kopš aktivizācijas caur WhatsApp ({SITE.whatsappDisplay}) vai e-pastu <a href={`mailto:${SITE.emails.primary}`}>{SITE.emails.primary}</a> / <a href={`mailto:${SITE.emails.support}`}>{SITE.emails.support}</a>.</li>
+      <li>Norādiet pasūtījuma apstiprinājumu, izmantoto ierīci un īsu aprakstu.</li>
+      <li>Apstiprinātā atmaksa tiek apstrādāta 1–5 darba dienu laikā atkarībā no maksājuma metodes.</li>
+    </ol>
+
+    <h2>3. Izņēmumi</h2>
+    <ul>
+      <li>Pieprasījumi, kas iesniegti vairāk nekā 24 stundas pēc konta aktivizācijas.</li>
+      <li>Lietotāja mājas interneta pieslēguma traucējumi (ātrums zem 15 Mbps vai nepareizi nokonfigurēts lokālais rūteris pēc tam, kad lietotājs atsakās no atbalsta palīdzības).</li>
+    </ul>
+  </article>
+</Layout>

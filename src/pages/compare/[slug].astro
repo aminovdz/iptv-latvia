@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import { COMPETITORS, type CompetitorData } from '../../data/competitors';
+import { SITE } from '../../config/site';
+import { AlertTriangle, CheckCircle2, Scale } from 'lucide-astro';
+
+export function getStaticPaths() {
+  return COMPETITORS.map((competitor) => ({
+    params: { slug: `${SITE.brandSlug}-vs-${competitor.slug}` },
+    props: { competitor },
+  }));
+}
+
+interface Props {
+  competitor: CompetitorData;
+}
+
+const { competitor } = Astro.props;
+const slug = `${SITE.brandSlug}-vs-${competitor.slug}`;
+const others = COMPETITORS.filter((c) => c.slug !== competitor.slug);
+---
+
+<Layout
+  title={competitor.metaTitle}
+  description={competitor.metaDescription}
+  lang="lv"
+  pageType="comparison"
+  canonicalPath={`/compare/${slug}`}
+  breadcrumbs={[
+    { name: 'Salīdzinājums', path: '/compare' },
+    { name: `${SITE.brandName} vs ${competitor.name}`, path: `/compare/${slug}` },
+  ]}
+  faqs={competitor.faqs}
+>
+  <section class="pt-12 pb-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-neutral-300">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-secondary">Sākums</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/compare" class="hover:text-secondary">Salīdzinājums</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-white font-semibold">{competitor.name}</li>
+        </ol>
+      </nav>
+
+      <div class="max-w-4xl">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary/15 border border-secondary/35 px-3 py-1 text-xs font-extrabold text-emerald-300 mb-3">
+          <Scale class="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Neitrāls tehniskais salīdzinājums</span>
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          {SITE.brandName} vs {competitor.name}
+        </h1>
+        <p class="mt-4 text-base text-neutral-300 leading-relaxed">{competitor.summary}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#0d0d16]">
+        <table class="w-full text-left text-sm min-w-[680px]">
+          <thead class="bg-white/5 text-xs uppercase tracking-wider text-neutral-300">
+            <tr>
+              <th class="px-5 py-4 font-bold">Kritērijs</th>
+              <th class="px-5 py-4 font-bold text-secondary">{SITE.brandName} ({SITE.domain})</th>
+              <th class="px-5 py-4 font-bold">{competitor.name} ({competitor.domain})</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/8 text-neutral-200">
+            {competitor.rows.map((row) => (
+              <tr class="hover:bg-white/4">
+                <td class="px-5 py-4 font-semibold text-white">{row.feature}</td>
+                <td class="px-5 py-4 font-semibold text-emerald-300">{row.ours}</td>
+                <td class="px-5 py-4 text-neutral-300">{row.theirs}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-panel rounded-3xl p-6 border-secondary/30">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <CheckCircle2 class="h-5 w-5 text-secondary shrink-0" aria-hidden="true" />
+            <span>{SITE.brandName} priekšrocības</span>
+          </h2>
+          <ul class="space-y-3 text-sm text-neutral-200">
+            {competitor.advantages.map((adv) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-secondary font-bold">✓</span>
+                <span>{adv}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 border-white/10">
+          <h2 class="font-display text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <AlertTriangle class="h-5 w-5 text-amber-400 shrink-0" aria-hidden="true" />
+            <span>Ierobežojumi alternatīvā ({competitor.name})</span>
+          </h2>
+          <ul class="space-y-3 text-sm text-neutral-300">
+            {competitor.weaknesses.map((w) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold">•</span>
+                <span>{w}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border-primary/35">
+        <h2 class="font-display text-xl font-extrabold text-white mb-2">Kopsavilkums un verdikts</h2>
+        <p class="text-sm sm:text-base text-neutral-200 leading-relaxed">{competitor.verdict}</p>
+        <div class="mt-5 flex flex-wrap gap-3 text-xs">
+          {others.map((o) => (
+            <a href={`/compare/${SITE.brandSlug}-vs-${o.slug}`} class="rounded-full border border-white/12 bg-white/5 px-3.5 py-1.5 font-semibold text-neutral-200 hover:border-secondary hover:text-white">
+              Salīdzināt arī ar {o.name} →
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingCard lang="lv" />
+  <FAQSection lang="lv" faqs={competitor.faqs} />
+  <CTASection lang="lv" />
+</Layout>

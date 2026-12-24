@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import { COMPETITORS } from '../data/competitors';
+import { SITE, type Lang } from '../config/site';
+import { ArrowRight, BookOpen, Scale } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+
+const guides = (await getCollection('guides')).sort(
+  (a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+);
+
+const copy: Record<
+  Lang,
+  {
+    eyebrow: string;
+    heading: string;
+    allGuides: string;
+    readMore: string;
+    compareTitle: string;
+    compareDesc: string;
+    expatCta?: string;
+  }
+> = {
+  lv: {
+    eyebrow: 'Tehniskie ceļveži (LV / RU / EN)',
+    heading: 'IPTV Latvija uzstādīšanas ceļveži un tīkla pamācības',
+    allGuides: 'Visi ceļveži',
+    readMore: 'Lasīt ceļvedi',
+    compareTitle: `Salīdziniet ${SITE.brandName} ar citiem piedāvājumiem`,
+    compareDesc: 'Objektīvi 99.9% darbspējas, cenu un atbalsta salīdzinājumi',
+  },
+  ru: {
+    eyebrow: 'Технические гайды (LV / RU / EN)',
+    heading: 'Инструкции по настройке IPTV и оптимизации сети',
+    allGuides: 'Все гайды',
+    readMore: 'Читать гайд',
+    compareTitle: `Сравните ${SITE.brandName} с альтернативами`,
+    compareDesc: 'Объективное сравнение 99.9% стабильности, цен и поддержки',
+  },
+  en: {
+    eyebrow: 'Technical Guides (EN / LV / RU)',
+    heading: 'IPTV Latvia Setup Guides & Network Tutorials',
+    allGuides: 'All Guides',
+    readMore: 'Read Guide',
+    compareTitle: `Compare ${SITE.brandName} Against Alternatives`,
+    compareDesc: 'Factual 99.9% uptime, EUR pricing & 24/7 WhatsApp response benchmarks',
+    expatCta: 'Expat Broadband Guide →',
+  },
+};
+
+const c = copy[lang];
+---
+
+<section id="resources" class="py-14 sm:py-18">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+    <div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-1.5">{c.eyebrow}</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            {c.heading}
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          {c.expatCta && (
+            <a href="/en/iptv-latvia" class="text-sm font-bold text-amber-300 hover:text-amber-200">
+              {c.expatCta}
+            </a>
+          )}
+          <a href="/guides" class="inline-flex items-center gap-1.5 text-sm font-bold text-secondary hover:text-emerald-300">
+            <span>{c.allGuides}</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {guides.map((g) => (
+          <a href={`/guides/${g.id}`} class="glass-panel group rounded-2xl p-5 hover:border-secondary/45 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold mb-2.5">
+                <span class="inline-flex items-center gap-1 rounded-full bg-primary/25 border border-primary/40 px-2.5 py-0.5 text-white uppercase">
+                  <BookOpen class="h-3 w-3 text-secondary" aria-hidden="true" />
+                  <span>{g.data.lang.toUpperCase()}</span>
+                </span>
+                <span class="text-neutral-300">{g.data.readTime}</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-white group-hover:text-secondary transition-colors leading-snug">
+                {g.data.title}
+              </h3>
+              <p class="mt-2 text-xs text-neutral-300 line-clamp-2">{g.data.description}</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary">
+              <span>{c.readMore}</span>
+              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="glass-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/15 border border-secondary/35 text-secondary">
+          <Scale class="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div>
+          <p class="font-display text-sm font-bold text-white">{c.compareTitle}</p>
+          <p class="text-xs text-neutral-300">{c.compareDesc}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {COMPETITORS.map((comp) => (
+          <a
+            href={`/compare/${SITE.brandSlug}-vs-${comp.slug}`}
+            class="rounded-xl border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-neutral-200 hover:border-secondary hover:text-white transition-colors"
+          >
+            vs {comp.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

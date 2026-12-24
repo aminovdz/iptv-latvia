@@ -1,0 +1,404 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import { SITE, buildWhatsAppLink, type Lang } from '../../config/site';
+import { BookOpen, Calendar, CheckCircle2, Clock, List, MessageCircle, ShieldCheck, User } from 'lucide-astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const lang: Lang = entry.data.lang;
+const locale = SITE.localeMap[lang];
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(
+    new Date(`${iso}T12:00:00Z`)
+  );
+
+const allGuides = await getCollection('guides');
+const siblingGuides = allGuides.filter((g) => g.id !== entry.id);
+
+const labels: Record<Lang, {
+  guidesCrumb: string;
+  summaryTitle: string;
+  tocTitle: string;
+  published: string;
+  updated: string;
+  ctaTitle: string;
+  ctaDesc: string;
+  ctaBtn: string;
+  authorBoxTitle: string;
+  reviewedBy: string;
+  relatedTitle: string;
+}> = {
+  lv: {
+    guidesCrumb: 'Ceļveži',
+    summaryTitle: 'Īsais kopsavilkums un galvenās atziņas',
+    tocTitle: 'Saturs',
+    published: 'Publicēts',
+    updated: 'Atjaunināts',
+    ctaTitle: 'Nepieciešama palīdzība uzstādīšanā vai 4K piekļuve?',
+    ctaDesc: 'Saņemiet personīgos Xtream Codes / M3U datus 2 minūtēs caur WhatsApp ar 24 stundu garantiju un tehnisko atbalstu.',
+    ctaBtn: 'Sazināties WhatsApp 24/7',
+    authorBoxTitle: 'Redakcionālā atbildība un tehniskā pārbaude',
+    reviewedBy: 'Tehniski pārbaudīja',
+    relatedTitle: 'Saistītie tehniskie ceļveži',
+  },
+  ru: {
+    guidesCrumb: 'Гайды',
+    summaryTitle: 'Краткая выжимка и главные выводы',
+    tocTitle: 'Содержание статьи',
+    published: 'Опубликовано',
+    updated: 'Обновлено',
+    ctaTitle: 'Нужна помощь с настройкой или стабильный 4K плейлист?',
+    ctaDesc: 'Выдаём персональный доступ Xtream Codes / M3U в WhatsApp за 2 минуты с гарантией возврата 24 часа и поддержкой 24/7.',
+    ctaBtn: 'Получить доступ в WhatsApp',
+    authorBoxTitle: 'Автор и техническая проверка материала',
+    reviewedBy: 'Технический рецензент',
+    relatedTitle: 'Другие полезные гайды',
+  },
+  en: {
+    guidesCrumb: 'Guides',
+    summaryTitle: 'Executive Summary & Key Takeaways',
+    tocTitle: 'Table of Contents',
+    published: 'Published',
+    updated: 'Updated',
+    ctaTitle: 'Need Instant 4K Activation or Device Setup Help?',
+    ctaDesc: 'Get your Xtream Codes or M3U credentials on WhatsApp in under 2 minutes with 24/7 onboarding support and a 24-hour guarantee.',
+    ctaBtn: 'Chat on WhatsApp 24/7',
+    authorBoxTitle: 'Editorial Authorship & Technical Review',
+    reviewedBy: 'Technically reviewed by',
+    relatedTitle: 'Related Technical Guides',
+  },
+};
+
+const l = labels[lang];
+const waHref = buildWhatsAppLink(SITE.pricing.tiers[0].whatsappText[lang]);
+const canonicalPath = `/guides/${entry.id}`;
+const wordCount = (entry.body || '').trim().split(/\s+/).filter(Boolean).length;
+---
+
+<Layout
+  title={entry.data.seoTitle || entry.data.title}
+  description={entry.data.description}
+  lang={lang}
+  pageType="article"
+  canonicalPath={canonicalPath}
+  image={{
+    url: entry.data.heroImage.src,
+    width: 1200,
+    height: 675,
+    caption: entry.data.heroCaption,
+  }}
+  breadcrumbs={[
+    { name: l.guidesCrumb, path: '/guides' },
+    { name: entry.data.title, path: canonicalPath },
+  ]}
+  datePublished={entry.data.pubDate}
+  dateModified={entry.data.modDate}
+  authorName={entry.data.authorName}
+  authorRole={entry.data.authorRole}
+  articleSection={entry.data.category}
+  articleKeywords={entry.data.keyword}
+  wordCount={wordCount}
+  faqs={entry.data.faqs}
+>
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 z-50 h-1 w-full bg-transparent pointer-events-none" aria-hidden="true">
+    <div id="guide-progress-bar" class="h-full w-0 bg-gradient-to-r from-primary via-accent to-secondary transition-[width] duration-75"></div>
+  </div>
+
+  <article class="pt-10 pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-neutral-300">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-secondary">{SITE.i18n.homeLabels[lang]}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/guides" class="hover:text-secondary">{l.guidesCrumb}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-white font-semibold truncate max-w-[300px] sm:max-w-none">{entry.data.title}</li>
+        </ol>
+      </nav>
+
+      <!-- Gradient Editorial Header -->
+      <header class="max-w-4xl mb-8">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-neutral-300 mb-4">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/25 border border-primary/45 px-3 py-1 font-bold text-white uppercase">
+            <BookOpen class="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+            <span>{entry.data.category}</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <Clock class="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+            <span>{entry.data.readTime}</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <Calendar class="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+            <time datetime={entry.data.modDate}>{l.updated}: {formatDate(entry.data.modDate)}</time>
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.15]">
+          {entry.data.title}
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
+          {entry.data.description}
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Main Content Column -->
+        <div class="lg:col-span-8 min-w-0">
+          <!-- Featured Snippet / AI Overview Box -->
+          <section class="mb-8 rounded-3xl border border-secondary/35 bg-gradient-to-br from-secondary/12 via-[#10101b] to-[#0b0b12] p-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-secondary mb-2">
+              {l.summaryTitle}
+            </p>
+            <p class="text-sm sm:text-base text-neutral-100 leading-relaxed mb-4">
+              {entry.data.quickSummary}
+            </p>
+            <ul class="space-y-2 text-sm text-neutral-200">
+              {entry.data.takeaways.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <CheckCircle2 class="h-4 w-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- Mobile Auto-TOC -->
+          {tocHeadings.length > 0 && (
+            <details class="lg:hidden mb-8 glass-panel rounded-2xl p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-display text-sm font-bold text-white [&::-webkit-details-marker]:hidden">
+                <span class="inline-flex items-center gap-2">
+                  <List class="h-4 w-4 text-secondary" aria-hidden="true" />
+                  <span>{l.tocTitle}</span>
+                </span>
+                <span class="text-xs text-neutral-300">▼</span>
+              </summary>
+              <ul class="mt-3 space-y-2 border-t border-white/10 pt-3 text-sm">
+                {tocHeadings.map((h) => (
+                  <li class:list={[h.depth === 3 && 'pl-4 text-xs']}>
+                    <a href={`#${h.slug}`} class="text-neutral-300 hover:text-secondary transition-colors">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          <!-- Discover-Ready Hero Cover (1200x675 >= 1200px) -->
+          <figure class="mb-10 overflow-hidden rounded-3xl border border-white/12 bg-[#0d0d16]">
+            <Picture
+              src={entry.data.heroImage}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[640, 960, 1200]}
+              sizes="(max-width: 1024px) 100vw, 66vw"
+              width={1200}
+              height={675}
+              alt={entry.data.heroAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="w-full h-auto block object-cover aspect-video"
+            />
+            <figcaption class="px-5 py-3 text-xs text-neutral-300 border-t border-white/8">
+              {entry.data.heroCaption}
+            </figcaption>
+          </figure>
+
+          <!-- Markdown Editorial Body -->
+          <div
+            class="prose prose-invert prose-neutral max-w-none
+              prose-headings:font-display prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:scroll-mt-24
+              prose-h2:text-2xl prose-h2:sm:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-white prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2.5
+              prose-h3:text-xl prose-h3:mt-7 prose-h3:text-white
+              prose-p:text-neutral-200 prose-p:leading-relaxed
+              prose-a:text-secondary prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
+              prose-strong:text-white
+              prose-blockquote:rounded-2xl prose-blockquote:border-l-4 prose-blockquote:border-secondary prose-blockquote:bg-secondary/10 prose-blockquote:px-5 prose-blockquote:py-3 prose-blockquote:not-italic prose-blockquote:text-neutral-100
+              prose-table:w-full prose-table:border-collapse prose-th:bg-white/8 prose-th:px-4 prose-th:py-3 prose-th:text-left prose-th:text-xs prose-th:uppercase prose-th:text-neutral-200 prose-td:border-t prose-td:border-white/10 prose-td:px-4 prose-td:py-3 prose-td:text-sm prose-td:text-neutral-200
+              prose-code:rounded prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-emerald-300 prose-code:before:content-none prose-code:after:content-none"
+          >
+            <Content />
+          </div>
+
+          <!-- Post-Article High-Converting WhatsApp CTA Island -->
+          <div class="mt-12 rounded-3xl border border-primary/40 bg-gradient-to-r from-primary/25 via-[#131320] to-secondary/15 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">{l.ctaTitle}</h2>
+              <p class="mt-2 text-sm text-neutral-200 max-w-xl">{l.ctaDesc}</p>
+            </div>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-bold text-white hover:bg-primary-light transition-colors shrink-0"
+            >
+              <MessageCircle class="h-4 w-4" aria-hidden="true" />
+              <span>{l.ctaBtn}</span>
+            </a>
+          </div>
+
+          <!-- Synchronized FAQ Accordion (1:1 with ServerSchema) -->
+          <div class="mt-6">
+            <FAQSection lang={lang} faqs={entry.data.faqs} />
+          </div>
+
+          <!-- E-E-A-T Author & Technical Reviewer Card -->
+          <aside class="mt-8 glass-panel rounded-3xl p-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-secondary mb-4">{l.authorBoxTitle}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/25 border border-primary/40 text-white">
+                  <User class="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="font-bold text-white">{entry.data.authorName}</p>
+                  <p class="text-xs text-neutral-300">{entry.data.authorRole}</p>
+                  <p class="text-[11px] text-neutral-400 mt-1">
+                    {l.published}: {formatDate(entry.data.pubDate)}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/20 border border-secondary/35 text-secondary">
+                  <ShieldCheck class="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="font-bold text-white">{SITE.editorialAuthor.reviewer}</p>
+                  <p class="text-xs text-neutral-300">{SITE.editorialAuthor.reviewerRole[lang]}</p>
+                  <p class="text-[11px] text-neutral-400 mt-1">
+                    {l.reviewedBy} · {formatDate(entry.data.modDate)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Desktop Sticky TOC & Quick Offer Sidebar -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-24 space-y-6">
+          {tocHeadings.length > 0 && (
+            <nav aria-label={l.tocTitle} class="glass-panel rounded-2xl p-5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-secondary mb-3 flex items-center gap-2">
+                <List class="h-4 w-4" aria-hidden="true" />
+                <span>{l.tocTitle}</span>
+              </p>
+              <ul class="space-y-2 text-sm border-l border-white/10 pl-3" id="desktop-toc-list">
+                {tocHeadings.map((h) => (
+                  <li class:list={[h.depth === 3 && 'pl-3 text-xs']}>
+                    <a
+                      href={`#${h.slug}`}
+                      data-toc-link={h.slug}
+                      class="block py-0.5 text-neutral-300 hover:text-secondary transition-colors"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          <div class="glass-panel rounded-2xl p-5 border-accent/30 space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              {lang === 'ru' ? '12 мес. Лучшая цена · €55' : lang === 'en' ? '12m Best Value · €55' : '12 mēn. Izdevīgākā izvēle · €55'}
+            </p>
+            <p class="font-display text-lg font-extrabold text-white">
+              {lang === 'ru' ? '€4.58 / мес. · 4K HDR' : lang === 'en' ? '€4.58 / mo · 4K HDR' : '€4.58 / mēn. · 4K HDR'}
+            </p>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              {lang === 'ru'
+                ? '99.9% Anti-Freeze™ SLA · M3U и Xtream Codes · гарантия 24ч.'
+                : lang === 'en'
+                  ? '99.9% Anti-Freeze™ SLA · M3U & Xtream Codes · 24h guarantee.'
+                  : '99.9% Anti-Freeze™ SLA · M3U un Xtream Codes · 24h garantija.'}
+            </p>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white hover:bg-primary-light transition-colors"
+            >
+              <MessageCircle class="h-4 w-4" aria-hidden="true" />
+              <span>{l.ctaBtn}</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sibling Guides -->
+      {siblingGuides.length > 0 && (
+        <section class="mt-14 pt-10 border-t border-white/10">
+          <h2 class="font-display text-2xl font-extrabold text-white mb-6">{l.relatedTitle}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {siblingGuides.map((sg) => (
+              <a href={`/guides/${sg.id}`} class="glass-panel rounded-2xl p-5 hover:border-secondary/45 transition-colors flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-secondary">{sg.data.lang.toUpperCase()} · {sg.data.category}</span>
+                  <h3 class="mt-1.5 font-display text-lg font-bold text-white">{sg.data.title}</h3>
+                  <p class="mt-2 text-xs text-neutral-300 line-clamp-2">{sg.data.description}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById('guide-progress-bar');
+    const updateBar = () => {
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateBar, { passive: true });
+    updateBar();
+
+    const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+    if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+    const targets = tocLinks
+      .map((el) => document.getElementById(el.getAttribute('data-toc-link') || ''))
+      .filter(Boolean);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          tocLinks.forEach((l) => {
+            const active = l.getAttribute('data-toc-link') === id;
+            l.classList.toggle('text-secondary', active);
+            l.classList.toggle('font-bold', active);
+            l.classList.toggle('text-neutral-300', !active);
+          });
+        });
+      },
+      { rootMargin: '-18% 0px -70% 0px' }
+    );
+    targets.forEach((t) => io.observe(t));
+  })();
+</script>

@@ -1,0 +1,147 @@
+---
+import { SITE, type Lang } from '../config/site';
+import { getUI } from '../i18n/ui';
+import { Mail, MessageCircle, Send } from 'lucide-astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'lv' } = Astro.props;
+const t = getUI(lang);
+---
+
+<section id="contact-form" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">{t.contact.eyebrow}</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            {t.contact.title}
+          </h2>
+          <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">{t.contact.subtitle}</p>
+        </div>
+
+        <div class="space-y-3">
+          <a
+            href={SITE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel flex items-center gap-3 rounded-2xl p-4 hover:border-secondary/45 transition-colors"
+          >
+            <MessageCircle class="h-5 w-5 text-secondary shrink-0" aria-hidden="true" />
+            <div>
+              <p class="text-xs text-neutral-400">WhatsApp 24/7</p>
+              <p class="text-sm font-bold text-white">{SITE.whatsappDisplay}</p>
+            </div>
+          </a>
+
+          <a
+            href={SITE.telegramChannel}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-panel flex items-center gap-3 rounded-2xl p-4 hover:border-sky-400/45 transition-colors"
+          >
+            <Send class="h-5 w-5 text-sky-400 shrink-0" aria-hidden="true" />
+            <div>
+              <p class="text-xs text-neutral-400">{t.popups.tgChannel}</p>
+              <p class="text-sm font-bold text-white">@castvera_com</p>
+            </div>
+          </a>
+
+          <div class="glass-panel rounded-2xl p-4 space-y-2 text-sm">
+            <a href={`mailto:${SITE.emails.primary}`} class="flex items-center gap-2.5 text-neutral-200 hover:text-secondary">
+              <Mail class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+              <span>{SITE.emails.primary}</span>
+            </a>
+            <a href={`mailto:${SITE.emails.support}`} class="flex items-center gap-2.5 text-neutral-200 hover:text-secondary">
+              <Mail class="h-4 w-4 text-secondary shrink-0" aria-hidden="true" />
+              <span>{SITE.emails.support}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form
+        id="wa-quick-contact-form"
+        data-wa-base={SITE.whatsappUrl}
+        class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-4"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cf-name" class="block text-xs font-semibold text-neutral-200 mb-1.5">{t.contact.nameLabel}</label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              required
+              class="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-secondary focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="cf-device" class="block text-xs font-semibold text-neutral-200 mb-1.5">{t.contact.deviceLabel}</label>
+            <input
+              id="cf-device"
+              name="device"
+              type="text"
+              class="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-secondary focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="cf-plan" class="block text-xs font-semibold text-neutral-200 mb-1.5">{t.contact.planLabel}</label>
+          <select
+            id="cf-plan"
+            name="plan"
+            class="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-4 py-2.5 text-sm text-white focus:border-secondary focus:outline-none"
+          >
+            {SITE.pricing.tiers.map((tier) => (
+              <option value={`${tier.name[lang]} (€${tier.price})`}>
+                {tier.name[lang]} — €{tier.price} EUR
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="cf-msg" class="block text-xs font-semibold text-neutral-200 mb-1.5">{t.contact.msgLabel}</label>
+          <textarea
+            id="cf-msg"
+            name="message"
+            rows="3"
+            class="w-full rounded-xl border border-white/15 bg-[#0b0b12] px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-secondary focus:outline-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-light transition-colors cursor-pointer"
+        >
+          <MessageCircle class="h-4 w-4" aria-hidden="true" />
+          <span>{t.contact.submitCta}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('wa-quick-contact-form');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const base = form.getAttribute('data-wa-base') || '';
+      const fd = new FormData(form);
+      const parts = [
+        `Name: ${fd.get('name') || ''}`,
+        fd.get('device') ? `Device: ${fd.get('device')}` : '',
+        `Plan: ${fd.get('plan') || ''}`,
+        fd.get('message') ? `Message: ${fd.get('message')}` : '',
+      ].filter(Boolean);
+      window.open(`${base}?text=${encodeURIComponent(parts.join(' | '))}`, '_blank', 'noopener,noreferrer');
+    });
+  })();
+</script>

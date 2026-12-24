@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, buildWhatsAppLink } from '../config/site';
+import { CheckCircle2, Gift, MessageCircle, Users } from 'lucide-astro';
+
+const title = `Ieteikumu programma (+1 bezmaksas mēnesis) | ${SITE.brandName}`;
+const description = `Iesakiet ${SITE.brandName} draugiem un saņemiet +1 pilnu bezmaksas mēnesi par katru draugu, kurš aktivizē 6 vai 12 mēnešu plānu.`;
+const waHref = buildWhatsAppLink('Sveiki! Vēlos piedalīties IPTV Latvija ieteikumu programmā un saņemt +1 bezmaksas mēnesi.');
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="lv"
+  pageType="legal"
+  canonicalPath="/referral"
+  breadcrumbs={[{ name: 'Ieteikumu programma', path: '/referral' }]}
+>
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 border-accent/30">
+        <span class="inline-flex items-center gap-2 rounded-full bg-accent/15 border border-accent/35 px-3.5 py-1 text-xs font-extrabold text-amber-300 mb-4">
+          <Gift class="h-4 w-4" aria-hidden="true" />
+          <span>Neierobežots bonuss esošajiem lietotājiem</span>
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Iesakiet draugam un saņemiet 1 mēnesi pilnīgi bez maksas
+        </h1>
+        <p class="mt-4 text-base text-neutral-300 leading-relaxed">
+          Dalieties ar savu pieredzi par 4K stabilitāti Latvijā. Par katru uzaicināto draugu, kurš aktivizē 6 mēnešu (€30) vai 12 mēnešu (€55) plānu, mēs bez maksas pievienojam <strong>+30 dienas</strong> jūsu aktīvajam kontam.
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <Users class="h-5 w-5 text-secondary mb-2" aria-hidden="true" />
+            <h2 class="font-display text-base font-bold text-white">1. Dalieties</h2>
+            <p class="mt-1 text-xs text-neutral-300">Nosūtiet draugam mūsu vietni {SITE.domain} vai WhatsApp kontaktu.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <CheckCircle2 class="h-5 w-5 text-secondary mb-2" aria-hidden="true" />
+            <h2 class="font-display text-base font-bold text-white">2. Draugs aktivizē</h2>
+            <p class="mt-1 text-xs text-neutral-300">Pasūtījuma brīdī draugs WhatsApp norāda jūsu vārdu vai lietotājvārdu.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+            <Gift class="h-5 w-5 text-amber-300 mb-2" aria-hidden="true" />
+            <h2 class="font-display text-base font-bold text-white">3. Saņemiet +30 dienas</h2>
+            <p class="mt-1 text-xs text-neutral-300">Mēs uzreiz pagarinām jūsu plānu par 1 mēnesi — bez skaita ierobežojuma.</p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-bold text-white hover:bg-primary-light transition-colors"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span>Reģistrēt ieteikumu WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

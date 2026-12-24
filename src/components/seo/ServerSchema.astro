@@ -1,0 +1,290 @@
+---
+import { SITE, type Lang } from '../../config/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface SchemaReviewItem {
+  author: string;
+  datePublished: string;
+  reviewBody: string;
+  ratingValue: number;
+}
+
+interface Props {
+  pageType: 'home' | 'lander' | 'city' | 'article' | 'comparison' | 'livescore' | 'legal';
+  lang?: Lang;
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  image?: { url: string; width?: number; height?: number; caption?: string };
+  breadcrumbs?: BreadcrumbItem[];
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+  authorRole?: string;
+  articleSection?: string;
+  articleKeywords?: string;
+  wordCount?: number;
+  cityName?: string;
+  reviews?: SchemaReviewItem[];
+  faqs?: Array<{ question: string; answer: string }>;
+}
+
+const {
+  pageType,
+  lang = 'lv',
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  image = { url: '/images/og-cover.webp', width: 1200, height: 630, caption: SITE.brandName },
+  breadcrumbs = [],
+  datePublished,
+  dateModified,
+  authorName = SITE.editorialAuthor.name,
+  authorRole = SITE.editorialAuthor.role[lang],
+  articleSection,
+  articleKeywords,
+  wordCount,
+  cityName,
+  reviews = [],
+  faqs = [],
+} = Astro.props;
+
+const locale = SITE.localeMap[lang];
+const origin = (Astro.site ? Astro.site.origin : `https://${SITE.domain}`).replace(/\/$/, '');
+const normalizePath = (p: string) => {
+  if (p === '/' || p === '') return '/';
+  return p.endsWith('/') ? p.slice(0, -1) : p;
+};
+const toAbs = (pathOrUrl: string) => {
+  if (pathOrUrl.startsWith('http')) return pathOrUrl;
+  const clean = normalizePath(pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`);
+  return clean === '/' ? origin : `${origin}${clean}`;
+};
+
+const pageUrl = toAbs(canonicalPath);
+const imageObject = {
+  '@type': 'ImageObject',
+  '@id': `${pageUrl}#primaryimage`,
+  url: toAbs(image.url),
+  width: image.width || 1200,
+  height: image.height || 630,
+  caption: image.caption || title,
+};
+
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': `${origin}/#organization`,
+  name: SITE.brandName,
+  url: origin,
+  knowsLanguage: ['lv-LV', 'ru-LV', 'en'],
+  areaServed: { '@type': 'Country', name: SITE.countryNames[lang] },
+  logo: {
+    '@type': 'ImageObject',
+    url: toAbs('/images/logo.webp'),
+    width: 512,
+    height: 512,
+    caption: SITE.brandName,
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: SITE.emails.primary,
+      url: SITE.whatsappUrl,
+      availableLanguage: ['lv-LV', 'ru-LV', 'en'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'technical support',
+      email: SITE.emails.support,
+      url: SITE.telegramChannel,
+      availableLanguage: ['lv-LV', 'ru-LV', 'en'],
+    },
+  ],
+  sameAs: [SITE.telegramChannel, SITE.whatsappChannel].filter(Boolean),
+  ...(SITE.address
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: SITE.address.street,
+          addressLocality: SITE.address.city,
+          postalCode: SITE.address.postalCode,
+          addressCountry: SITE.countryCode,
+        },
+      }
+    : {}),
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${origin}/#website`,
+  url: origin,
+  name: SITE.brandName,
+  inLanguage: ['lv-LV', 'ru-LV', 'en'],
+  publisher: { '@id': `${origin}/#organization` },
+};
+
+const webPageSchema = {
+  '@type': pageType === 'livescore' ? 'CollectionPage' : 'WebPage',
+  '@id': `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: title,
+  description,
+  inLanguage: locale,
+  isPartOf: { '@id': `${origin}/#website` },
+  primaryImageOfPage: { '@id': `${pageUrl}#primaryimage` },
+};
+
+const homePath = lang === 'en' ? '/en' : '/';
+const trail: BreadcrumbItem[] = [
+  { name: SITE.i18n.homeLabels[lang], path: homePath },
+  ...breadcrumbs,
+];
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${pageUrl}#breadcrumb`,
+  itemListElement: trail.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.name,
+    item: toAbs(item.path),
+  })),
+};
+
+// STRICTLY COMMERCIAL OFFER PAGES ONLY ('home' | 'lander')
+const productSchema =
+  pageType === 'home' || pageType === 'lander'
+    ? {
+        '@type': 'Product',
+        '@id': `${pageUrl}#product`,
+        name: `${title} — ${SITE.brandName}`,
+        image: toAbs(image.url),
+        description,
+        brand: { '@type': 'Brand', name: SITE.brandName },
+        sku: `${SITE.brandSlug.toUpperCase()}-4K`,
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: String(SITE.rating.value),
+          reviewCount: String(SITE.rating.count),
+          bestRating: String(SITE.rating.best),
+          worstRating: String(SITE.rating.worst),
+        },
+        ...(reviews.length > 0
+          ? {
+              review: reviews.map((r) => ({
+                '@type': 'Review',
+                author: { '@type': 'Person', name: r.author },
+                datePublished: r.datePublished,
+                reviewBody: r.reviewBody,
+                inLanguage: locale,
+                reviewRating: {
+                  '@type': 'Rating',
+                  ratingValue: String(r.ratingValue),
+                  bestRating: '5',
+                  worstRating: '1',
+                },
+              })),
+            }
+          : {}),
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: SITE.pricing.currency,
+          lowPrice: SITE.pricing.lowPrice,
+          highPrice: SITE.pricing.highPrice,
+          offerCount: String(SITE.pricing.tiers.length),
+          availability: 'https://schema.org/InStock',
+          url: pageUrl,
+          seller: { '@id': `${origin}/#organization` },
+        },
+      }
+    : null;
+
+// STRICTLY CITY PAGES ONLY ('city')
+const cityServiceSchema =
+  pageType === 'city' && cityName
+    ? {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: `${SITE.brandName} 4K — ${cityName}`,
+        serviceType: '4K Digital Streaming Infrastructure',
+        description,
+        provider: { '@id': `${origin}/#organization` },
+        areaServed: {
+          '@type': 'City',
+          name: cityName,
+          containedInPlace: { '@type': 'Country', name: SITE.countryNames[lang] },
+        },
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: SITE.pricing.currency,
+          lowPrice: SITE.pricing.lowPrice,
+          highPrice: SITE.pricing.highPrice,
+          offerCount: String(SITE.pricing.tiers.length),
+          url: pageUrl,
+        },
+      }
+    : null;
+
+// STRICTLY EDITORIAL GUIDES ONLY ('article') — STATIC FRONTMATTER DATES ONLY
+const articleSchema =
+  pageType === 'article' && datePublished
+    ? {
+        '@type': 'BlogPosting',
+        '@id': `${pageUrl}#article`,
+        headline: title,
+        description,
+        inLanguage: locale,
+        ...(articleSection ? { articleSection } : {}),
+        ...(articleKeywords ? { keywords: articleKeywords } : {}),
+        ...(wordCount ? { wordCount } : {}),
+        image: imageObject,
+        datePublished,
+        dateModified: dateModified || datePublished,
+        author: {
+          '@type': 'Person',
+          name: authorName,
+          jobTitle: authorRole,
+        },
+        publisher: { '@id': `${origin}/#organization` },
+        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      }
+    : null;
+
+// FAQ SCHEMA — ONLY WHEN VISIBLY RENDERED ON THIS EXACT PAGE
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }
+    : null;
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationSchema,
+    websiteSchema,
+    imageObject,
+    webPageSchema,
+    breadcrumbSchema,
+    ...(productSchema ? [productSchema] : []),
+    ...(cityServiceSchema ? [cityServiceSchema] : []),
+    ...(articleSchema ? [articleSchema] : []),
+    ...(faqSchema ? [faqSchema] : []),
+  ],
+};
+
+const safeJsonLd = JSON.stringify(schemaGraph).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={safeJsonLd} />

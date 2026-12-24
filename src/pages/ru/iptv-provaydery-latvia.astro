@@ -1,0 +1,221 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import PricingCard from '../../components/PricingCard.astro';
+import SupportedDevices from '../../components/SupportedDevices.astro';
+import UserReviewsSection from '../../components/UserReviewsSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import CTASection from '../../components/CTASection.astro';
+import { SITE, getSchemaReviews } from '../../config/site';
+
+const title = 'IPTV провайдеры в Латвии (2026): сравнение и цены EUR';
+const description =
+  'Сравнение IPTV провайдеров в Латвии: прозрачные цены EUR (€8–€55), стабильность 4K HEVC, поддержка Smart TV и ответы на главные вопросы.';
+
+const alternates = [
+  { hreflang: 'lv-LV', path: '/' },
+  { hreflang: 'ru-LV', path: '/ru/iptv-provaydery-latvia' },
+  { hreflang: 'en', path: '/en' },
+  { hreflang: 'x-default', path: '/' },
+];
+
+const providerReviewIndices = [2, 4, 5];
+const reviews = getSchemaReviews('ru', providerReviewIndices);
+
+const providerFaqs = [
+  {
+    question: 'Что такое IPTV провайдер и чем он отличается от кабельного ТВ?',
+    answer:
+      'IPTV провайдер передаёт видеопотоки по интернет-протоколу через ваш существующий оптический или 5G канал. Вам не нужно тянуть коаксиальный кабель, арендовать приставку или подписывать контракт на 24 месяца.',
+  },
+  {
+    question: 'Сколько стоит IPTV в Латвии в 2026 году?',
+    answer:
+      'Средняя стоимость прозрачных тарифов без контракта составляет €4.58–€8 в месяц. У нас годовой план стоит €55 (€4.58/мес), 6 месяцев — €30, 3 месяца — €20, а 1 месяц — €8.',
+  },
+  {
+    question: 'На что смотреть при выборе IPTV оператора в Латвии?',
+    answer:
+      'Оценивайте 5 критериев: пинг до рижских узлов LIX, наличие 4K HEVC 50/60fps для спорта, поддержку Xtream Codes и EPG, скорость ответа техподдержки и чёткую 24-часовую гарантию возврата.',
+  },
+  {
+    question: 'Нужен ли VPN для просмотра IPTV в Латвии?',
+    answer:
+      'В большинстве случаев на сетях Tet, Balticom, Bite и LMT VPN не требуется, так как маршрутизация Anti-Freeze™ работает напрямую через балтийские и европейские CDN-узлы с задержкой 2–10 мс.',
+  },
+  {
+    question: 'Какие устройства поддерживаются без покупки отдельной приставки?',
+    answer:
+      'Достаточно современного Samsung или LG Smart TV, Android TV, Amazon Firestick 4K, Apple TV, планшета или ПК. Настройка занимает менее 2 минут через TiviMate, IPTV Smarters или IBO Player.',
+  },
+  {
+    question: 'Какая скорость интернета нужна для 4K без буферизации?',
+    answer:
+      'Для Full HD 1080p достаточно 12–15 Мбит/с, а для стабильного 4K Ultra HD HDR — от 25–30 Мбит/с. Рекомендуем Ethernet-кабель или Wi-Fi 5 ГГц.',
+  },
+  {
+    question: 'Есть ли скрытое автопродление или штрафы за отмену?',
+    answer:
+      'Нет. Вы оплачиваете ровно выбранный период (1, 3, 6 или 12 месяцев) без привязки банковской карты к автосписаниям и без долгосрочных договоров.',
+  },
+  {
+    question: 'Как проверяется качество перед покупкой годового тарифа?',
+    answer:
+      'Вы можете начать с тарифа на 1 месяц за €8 или сразу воспользоваться годовым планом за €55, на который также распространяется 24-часовая гарантия возврата средств.',
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="ru"
+  pageType="lander"
+  canonicalPath="/ru/iptv-provaydery-latvia"
+  breadcrumbs={[{ name: 'IPTV провайдеры в Латвии', path: '/ru/iptv-provaydery-latvia' }]}
+  alternates={alternates}
+  reviews={reviews}
+  faqs={providerFaqs}
+>
+  <Hero
+    lang="ru"
+    h1="IPTV провайдеры в Латвии: сравнение, цены EUR и на что смотреть при выборе"
+    lead="Честное техническое сравнение форматов ТВ и IPTV-операторов в Латвии. Сравните стоимость владения за 12 месяцев, требования к скорости, поддержку устройств и 99.9% SLA."
+    aiSummaryTitle="Аналитическая выжимка · Рынок IPTV в Латвии"
+    aiSummaryText="При выборе IPTV провайдера в Латвии ключевыми факторами являются отсутствие привязки к 24-месячному договору, стабильная маршрутизация через LIX/Европу, поддержка 4K 50/60fps и понятная цена в EUR. Современные BYOD-решения позволяют экономить до 65% в год по сравнению с арендой приставок."
+    heroAlt="Сравнение IPTV провайдеров Латвии на 4K Smart TV и мобильных устройствах — стабильность и цены EUR"
+    primaryCtaHref="#matrix"
+    primaryCtaLabel="Перейти к таблице сравнения"
+    secondaryCtaLabel="Консультация в WhatsApp 24/7"
+    jumpLinks={[
+      { href: '#matrix', label: '#matrix Сравнение' },
+      { href: '#price-breakdown', label: '#price Расчёт цены' },
+      { href: '#pricing', label: 'Тарифы (€8–€55)' },
+      { href: '#devices', label: '#devices Устройства' },
+      { href: '#faq', label: '#faq Вопросы (PAA)' },
+    ]}
+  />
+
+  <section id="matrix" class="py-16 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-2">Объективный анализ</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+          IPTV провайдеры в Латвии: сравнение типов операторов
+        </h2>
+        <p class="mt-2 text-sm text-neutral-300">
+          Взвешенная таблица по техническим критериям: от классических телеком-пакетов (Tet / LMT / Bite) до выделенной 4K IPTV инфраструктуры. Смотрите также детальные сравнения с <a href="/compare/iptv-latvija-vs-iptvlatvija-com" class="text-secondary underline">IPTVLatvija.com</a>, <a href="/compare/iptv-latvija-vs-iptvlatvia-cloud" class="text-secondary underline">IPTVLatvia.cloud</a> и <a href="/compare/iptv-latvija-vs-iptvlatvia-shop" class="text-secondary underline">IPTVLatvia.shop</a>.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-white/10 bg-[#0d0d16]">
+        <table class="w-full text-left text-sm min-w-[760px]">
+          <thead class="bg-white/5 text-xs uppercase tracking-wider text-neutral-300">
+            <tr>
+              <th class="px-5 py-3.5 font-bold">Критерий</th>
+              <th class="px-5 py-3.5 font-bold text-secondary">IPTV Latvija (Выделенный CDN)</th>
+              <th class="px-5 py-3.5 font-bold">Телеком-операторы (Tet / LMT / Bite)</th>
+              <th class="px-5 py-3.5 font-bold">Обычные реселлеры</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/8 text-neutral-200">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Договор и обязательства</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Без контракта (1–12 мес.)</td>
+              <td class="px-5 py-3.5">Часто 12–24 мес. + аренда декодера</td>
+              <td class="px-5 py-3.5">Без договора, но без SLA</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Стоимость в год</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">€55 / год (€4.58 / мес.)</td>
+              <td class="px-5 py-3.5">~€180–€340 / год с доп. пакетами</td>
+              <td class="px-5 py-3.5">€60–€95 / год</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Языковые пакеты (LV / RU / EN)</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Единый мультиязычный комфорт</td>
+              <td class="px-5 py-3.5">Раздельные платные тематические пакеты</td>
+              <td class="px-5 py-3.5">Часто хаотичная сортировка</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Свои устройства (TiviMate / Firestick)</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">Полный BYOD (M3U & Xtream)</td>
+              <td class="px-5 py-3.5">Фирменное приложение или приставка</td>
+              <td class="px-5 py-3.5">Частичная поддержка</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Поддержка и возврат</td>
+              <td class="px-5 py-3.5 text-emerald-300 font-semibold">WhatsApp 24/7 (< 2 мин) + 24ч гарантия</td>
+              <td class="px-5 py-3.5">Рабочие часы колл-центра / лицензия LV</td>
+              <td class="px-5 py-3.5">Редкие ответы, нет гарантии</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="price-breakdown" class="py-12 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-extrabold text-white mb-2">
+          Расчёт стоимости месяца: почему годовой план экономит 43%
+        </h2>
+        <p class="text-sm text-neutral-300 mb-6">
+          Сравните эффективную стоимость за 30 дней между всеми четырьмя тарифами {SITE.brandName}.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm min-w-[580px]">
+            <thead class="border-b border-white/10 text-xs uppercase text-neutral-300">
+              <tr>
+                <th class="py-3 pr-4">Тариф</th>
+                <th class="py-3 px-4">Итоговая цена</th>
+                <th class="py-3 px-4">Цена за месяц</th>
+                <th class="py-3 pl-4">Экономия vs 1 мес.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/8 text-neutral-200">
+              <tr class="bg-primary/15">
+                <td class="py-3.5 pr-4 font-bold text-white">12 месяцев (Лучший выбор)</td>
+                <td class="py-3.5 px-4 font-bold text-white">€55.00</td>
+                <td class="py-3.5 px-4 font-extrabold text-secondary">€4.58 / мес.</td>
+                <td class="py-3.5 pl-4 font-bold text-amber-300">-43% (€41 экономии)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-white">6 месяцев</td>
+                <td class="py-3.5 px-4">€30.00</td>
+                <td class="py-3.5 px-4 text-emerald-300">€5.00 / мес.</td>
+                <td class="py-3.5 pl-4">-37% (€18 экономии)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-white">3 месяца</td>
+                <td class="py-3.5 px-4">€20.00</td>
+                <td class="py-3.5 px-4">€6.67 / мес.</td>
+                <td class="py-3.5 pl-4">-17% (€4 экономии)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-white">1 месяц (Тестовый старт)</td>
+                <td class="py-3.5 px-4">€8.00</td>
+                <td class="py-3.5 px-4">€8.00 / мес.</td>
+                <td class="py-3.5 pl-4 text-neutral-400">Базовый тариф</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3 text-xs">
+          <a href="/ru/iptv-pleylist" class="text-secondary font-semibold hover:underline">→ Как загрузить IPTV плейлист (M3U / TiviMate)</a>
+          <a href="/en/iptv-latvia" class="text-secondary font-semibold hover:underline">→ IPTV Latvia English Guide for Expats</a>
+          <a href="/locations/riga" class="text-neutral-300 hover:text-white">→ Замеры скорости и пинга в Риге</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingCard lang="ru" />
+  <SupportedDevices lang="ru" />
+  <UserReviewsSection lang="ru" reviewIndices={providerReviewIndices} />
+  <FAQSection lang="ru" faqs={providerFaqs} />
+  <CTASection lang="ru" />
+</Layout>
