@@ -7,7 +7,7 @@
 ## Confirmed Configuration Variables
 
 - **Brand Name:** IPTV Latvija (`iptv-latvija`)
-- **Domain:** `iptvlatvija.lv`
+- **Domain:** `iptv-latvia.com`
 - **Languages & hreflang:** Primary `lv-LV` (`/`), Russian `ru-LV` (`/ru/iptv-pleylist`, `/ru/iptv-provaydery-latvia`), English `en` (`/en/iptv-latvia`), `x-default` (`/`)
 - **Target Country:** Latvija (`LV`)
 - **Target Cities:** Rīga, Daugavpils, Liepāja, Jelgava, Jūrmala
@@ -18,7 +18,7 @@
   - 3-Month Plan: **€20** (`20.00` EUR — €6.67/mo)
   - 1-Month Plan: **€8** (`8.00` EUR — €8.00/mo)
 - **Rating & Offer Schema:** `4.9` / `1485` reviews (best `5`, worst `1`), `lowPrice: "8.00"`, `highPrice: "55.00"`, `EUR`
-- **Contact Emails:** `contact@iptvlatvija.lv` & `support@castvera.com`
+- **Contact Emails:** `contact@iptv-latvia.com` & `support@castvera.com`
 - **WhatsApp:** `https://wa.me/18036582620` (`+1 (803) 658-2620`)
 - **WhatsApp Channel:** `https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v`
 - **Telegram Channel:** `https://t.me/castvera_com`

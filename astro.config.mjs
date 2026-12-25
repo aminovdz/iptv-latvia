@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://iptvlatvija.lv',
+  site: 'https://iptv-latvia.com',
   trailingSlash: 'never',
   output: 'static',
   build: {
@@ -18,10 +18,10 @@ export default defineConfig({
       filter: (page) => !page.includes('/api/') && !page.endsWith('/404') && !page.endsWith('/404/'),
       serialize(item) {
         const url = item.url.replace(/\/$/, '');
-        if (url === 'https://iptvlatvija.lv') {
+        if (url === 'https://iptv-latvia.com') {
           item.priority = 1.0;
           item.changefreq = 'daily';
-        } else if (url === 'https://iptvlatvija.lv/en') {
+        } else if (url === 'https://iptv-latvia.com/en') {
           item.priority = 0.95;
           item.changefreq = 'daily';
         } else if (

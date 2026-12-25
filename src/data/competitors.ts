@@ -26,7 +26,7 @@ export const COMPETITORS: CompetitorData[] = [
     domain: 'iptvlatvija.com',
     category: 'Tiešsaistes IPTV pakalpojumu sniedzējs',
     summary:
-      'Objektīvs tehniskais salīdzinājums starp IPTV Latvija (iptvlatvija.lv) un IPTVLatvija.com: 4K HEVC stabilitāte, EPG precizitāte, aktivizācijas ātrums, 24h garantija un lokālā LIX maršrutēšana.',
+      'Objektīvs tehniskais salīdzinājums starp IPTV Latvija (iptv-latvia.com) un IPTVLatvija.com: 4K HEVC stabilitāte, EPG precizitāte, aktivizācijas ātrums, 24h garantija un lokālā LIX maršrutēšana.',
     metaTitle: 'IPTV Latvija vs IPTVLatvija.com — Tehniskais salīdzinājums (2026)',
     metaDescription:
       'Salīdziniet IPTV Latvija ar IPTVLatvija.com: 99.9% Anti-Freeze™ stabilitāte, cenas €8–€55, 2 minūšu WhatsApp aktivizācija un 24h garantija.',

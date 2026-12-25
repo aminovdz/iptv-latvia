@@ -46,8 +46,8 @@ export interface MatchFixture {
 export const SITE = {
   brandName: 'IPTV Latvija',
   brandSlug: 'iptv-latvija',
-  domain: 'iptvlatvija.lv',
-  siteUrl: 'https://iptvlatvija.lv',
+  domain: 'iptv-latvia.com',
+  siteUrl: 'https://iptv-latvia.com',
   language: 'lv-LV',
   localeMap: {
     lv: 'lv-LV',
@@ -296,7 +296,7 @@ export const SITE = {
     ] as PricingTier[],
   },
   emails: {
-    primary: 'contact@iptvlatvija.lv',
+    primary: 'contact@iptv-latvia.com',
     support: 'support@castvera.com',
   },
   whatsappUrl: 'https://wa.me/18036582620',
