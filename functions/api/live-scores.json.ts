@@ -1,5 +1,19 @@
 import { SITE } from '../../src/config/site';
 
+const baseHeaders = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'X-Robots-Tag': 'noindex, nofollow',
+};
+
+export const onRequestHead = async () =>
+  new Response(null, {
+    status: 200,
+    headers: {
+      ...baseHeaders,
+      'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=120',
+    },
+  });
+
 export const onRequestGet = async () => {
   try {
     const targetUrl = `https://site.api.espn.com/apis/site/v2/sports/soccer/${SITE.leagueCode}/scoreboard`;
@@ -43,7 +57,7 @@ export const onRequestGet = async () => {
         return new Response(JSON.stringify({ matches: events, source: 'live' }), {
           status: 200,
           headers: {
-            'Content-Type': 'application/json; charset=utf-8',
+            ...baseHeaders,
             'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=120',
           },
         });
@@ -56,7 +70,7 @@ export const onRequestGet = async () => {
   return new Response(JSON.stringify({ matches: SITE.fallbackFixtures, source: 'cached' }), {
     status: 200,
     headers: {
-      'Content-Type': 'application/json; charset=utf-8',
+      ...baseHeaders,
       'Cache-Control': 'public, max-age=60, s-maxage=120',
     },
   });
